@@ -100,7 +100,7 @@ DEFAULT_EXPORT_COMMANDS: Final[dict[str, dict[str, str]]] = {
     "org.gnome.gedit": {"gedit": "gedit"},
     "org.gnome.NautilusPreviewer": {"sushi": "sushi"},
     "com.github.tchx84.Flatseal": {"flatseal": "com.github.tchx84.Flatseal"},
-    "com.valvesoftware.Steam": {"steam": "steam"},
+    "com.valvesoftware.Steam": {"steam": "steam", "steamcmd": "steamcmd"},
     "org.cockpit_project.CockpitClient": {"cockpit-client": "cockpit-client"},
     "org.filezillaproject.Filezilla": {"filezilla": "filezilla"},
     "org.virt_manager.virt-manager": {"virt-manager": "virt-manager"},
@@ -428,4 +428,6 @@ DEFAULT_EXPORT_COMMANDS: Final[dict[str, dict[str, str]]] = {
         "freerdp-proxy": "freerdp-proxy",
         "xfreerdp": "xfreerdp",
     },
+    "org.blender.Blender": {"blender": "blender"},
+    "org.ghidra_sre.Ghidra": {"ghidra": "ghidra"},
 }
