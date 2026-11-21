@@ -101,6 +101,9 @@ PYTHONPATH=src %{python3} -m unittest discover -s tests -v
 %preun service
 %systemd_preun flatpak-command-exporter-system.service
 %systemd_user_preun flatpak-command-exporter-user.service
+if [ "$1" -eq 0 ]; then
+    %{__python3} -c 'from flatpak_command_exporter.api.launchers import cleanup_generated_launchers_for_uninstall; cleanup_generated_launchers_for_uninstall()'
+fi
 
 %postun service
 %systemd_postun flatpak-command-exporter-system.service

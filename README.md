@@ -86,6 +86,13 @@ user, or
 The user installation updates
 `~/.profile` and applies to login shells that read that file.
 
+On complete removal of the service package, Debian and RPM uninstall hooks
+remove generated system launchers and best-effort remove generated user
+launchers from local accounts' standard `~/.local/share/flatpak-commands/`
+directories. Alias configuration is preserved. Custom `XDG_DATA_HOME` paths
+and non-local home directories cannot be discovered by package hooks and are
+left untouched; upgrades do not remove launchers.
+
 ### Fedora RPM
 
 On Fedora 44 or 45, install the RPM build and project dependencies, then build

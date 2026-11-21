@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+if [ "$1" = "remove" ]; then
+	/usr/bin/python3 -c 'from flatpak_command_exporter.api.launchers import cleanup_generated_launchers_for_uninstall; cleanup_generated_launchers_for_uninstall()'
+fi

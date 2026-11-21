@@ -2,7 +2,9 @@
 
 import logging
 import shlex
+import stat
 import textwrap
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Final
 
@@ -76,6 +78,152 @@ def remove_launcher(export: str, *, scope: str = "user") -> None:
         pass
     else:
         logging.info("Removed launcher for alias %s at %s", export, path)
+
+
+def cleanup_generated_launchers_for_uninstall(
+    *, user_homes: Iterable[Path] | None = None
+) -> int:
+    """Remove generated system and standard-path user launchers on full uninstall."""
+    system_directory = AliasConfig(scope="system").export_directory
+    removed_count = _remove_generated_launchers(system_directory)
+    if user_homes is None:
+        user_homes = _get_local_home_directories()
+    for home in user_homes:
+        directory = Path(home) / ".local" / "share" / "flatpak-commands"
+        if not _contains_symlink_component(directory, best_effort=True):
+            removed_count += _remove_generated_launchers(directory, best_effort=True)
+    logging.info(
+        "Removed %d generated launcher(s) during package uninstall", removed_count
+    )
+    return removed_count
+
+
+def _get_local_home_directories(
+    passwd_file: Path = Path("/etc/passwd"),
+) -> tuple[Path, ...]:
+    try:
+        lines = passwd_file.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError) as error:
+        logging.warning(
+            "Could not read local account homes from %s: %s", passwd_file, error
+        )
+        return ()
+
+    homes: set[Path] = set()
+    for line in lines:
+        fields = line.split(":")
+        if len(fields) != 7:
+            continue
+        home = Path(fields[5])
+        if home.is_absolute() and home != Path("/"):
+            homes.add(home)
+    return tuple(sorted(homes))
+
+
+def _remove_generated_launchers(
+    directory: Path, *, best_effort: bool = False
+) -> int:
+    if _contains_symlink_component(directory, best_effort=best_effort):
+        return 0
+    try:
+        paths = tuple(directory.iterdir())
+    except FileNotFoundError:
+        return 0
+    except OSError as error:
+        if not best_effort:
+            raise
+        logging.warning("Could not inspect launcher directory %s: %s", directory, error)
+        return 0
+
+    removed_count = 0
+    for path in paths:
+        try:
+            if not stat.S_ISREG(path.lstat().st_mode):
+                continue
+            content = path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            continue
+        except UnicodeError:
+            logging.debug("Ignoring non-text launcher candidate at %s", path)
+            continue
+        except OSError as error:
+            if not best_effort:
+                raise
+            logging.warning("Could not inspect launcher %s: %s", path, error)
+            continue
+        if not _is_generated_launcher(content):
+            continue
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            continue
+        except OSError as error:
+            if not best_effort:
+                raise
+            logging.warning("Could not remove user launcher %s: %s", path, error)
+            continue
+        logging.info("Removed generated launcher at %s", path)
+        removed_count += 1
+    return removed_count
+
+
+def _contains_symlink_component(directory: Path, *, best_effort: bool) -> bool:
+    for path in (*reversed(directory.parents), directory):
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            return False
+        except OSError as error:
+            if not best_effort:
+                raise
+            logging.warning("Could not inspect launcher path %s: %s", path, error)
+            return True
+        if stat.S_ISLNK(mode):
+            logging.warning("Skipping launcher path containing symlink %s", path)
+            return True
+    return False
+
+
+def _is_generated_launcher(content: str) -> bool:
+    command_prefix = COMMAND_TEMPLATE.split("{BRANCH}", 1)[0]
+    command_suffix = ' "$@"\n'
+    if content.startswith(command_prefix) and content.endswith(command_suffix):
+        command = (
+            "exec /usr/bin/flatpak run --branch="
+            + content[len(command_prefix) : -len(command_suffix)]
+            + ' "$@"'
+        )
+        try:
+            arguments = shlex.split(command)
+        except ValueError:
+            return False
+        return (
+            len(arguments) == 9
+            and arguments[:3] == ["exec", "/usr/bin/flatpak", "run"]
+            and arguments[3].startswith("--branch=")
+            and arguments[4].startswith("--arch=")
+            and arguments[5].startswith("--command=")
+            and arguments[6] == "--file-forwarding"
+            and bool(arguments[7])
+            and arguments[8] == "$@"
+        )
+
+    mask_prefix = "#!/bin/sh\nprintf '%s\\n' "
+    mask_suffix = " >&2\nexit 127\n"
+    if not content.startswith(mask_prefix) or not content.endswith(mask_suffix):
+        return False
+    message = content[len(mask_prefix) : -len(mask_suffix)]
+    try:
+        arguments = shlex.split("printf '%s\\n' " + message + " >&2")
+    except ValueError:
+        return False
+    return (
+        len(arguments) == 4
+        and arguments[:2] == ["printf", r"%s\n"]
+        and arguments[3] == ">&2"
+        and arguments[2].startswith("Flatpak command ")
+        and arguments[2].endswith(" is disabled by the user configuration.")
+    )
 
 
 def _create_disabled_launcher(alias: str) -> None:

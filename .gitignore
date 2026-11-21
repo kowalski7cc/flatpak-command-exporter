@@ -406,6 +406,7 @@ debian/*
 !debian/*.install
 !debian/not-installed
 !debian/copyright
+!debian/flatpak-command-exporter-service.prerm
 
 dist/*
 out/*
