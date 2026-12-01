@@ -156,14 +156,27 @@ def _make_header_controls(
 	return controls
 
 
-def _make_list_content(Gtk, search_revealer, stack):
+def _make_content_clamp(Adw, child):
+	clamp = Adw.Clamp()
+	clamp.set_child(child)
+	return clamp
+
+
+def _make_list_scroller(Gtk, Adw, list_box):
+	scroller = Gtk.ScrolledWindow()
+	scroller.set_child(_make_content_clamp(Adw, list_box))
+	scroller.set_vexpand(True)
+	return scroller
+
+
+def _make_list_content(Gtk, Adw, search_revealer, stack):
 	content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
 	search_revealer.set_margin_top(12)
 	search_revealer.set_margin_bottom(4)
 	search_revealer.set_margin_start(12)
 	search_revealer.set_margin_end(12)
 	search_revealer.set_hexpand(True)
-	content.append(search_revealer)
+	content.append(_make_content_clamp(Adw, search_revealer))
 	content.append(stack)
 	return content
 
@@ -705,9 +718,7 @@ def main() -> None:
 				rows.append(row)
 				list_box.append(row)
 
-			scroller = Gtk.ScrolledWindow()
-			scroller.set_child(list_box)
-			scroller.set_vexpand(True)
+			scroller = _make_list_scroller(Gtk, Adw, list_box)
 
 			empty_page = Adw.StatusPage(
 				icon_name="application-x-executable-symbolic",
@@ -716,7 +727,7 @@ def main() -> None:
 			stack = Gtk.Stack()
 			stack.add_named(scroller, "list")
 			stack.add_named(empty_page, "empty")
-			content = _make_list_content(Gtk, search_revealer, stack)
+			content = _make_list_content(Gtk, Adw, search_revealer, stack)
 			toolbar.set_content(content)
 
 			def update_search(*_args: object) -> None:

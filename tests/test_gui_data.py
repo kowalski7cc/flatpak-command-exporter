@@ -42,6 +42,7 @@ from flatpak_command_exporter.gui.application import (
     _make_custom_alias_remove_button,
     _make_header_controls,
     _make_list_content,
+    _make_list_scroller,
     _make_scope_filter_controls,
     _make_search_controls,
     _show_add_custom_alias_dialog,
@@ -206,16 +207,18 @@ class AliasDataTests(unittest.TestCase):
             call(hamburger_button),
         ])
 
-    def test_search_revealer_spans_content_above_app_list(self):
+    def test_search_revealer_is_clamped_above_app_list(self):
         content = Mock()
+        clamp = Mock()
         search_revealer = Mock()
         stack = Mock()
         gtk = SimpleNamespace(
             Box=Mock(return_value=content),
             Orientation=SimpleNamespace(VERTICAL=object()),
         )
+        adw = SimpleNamespace(Clamp=Mock(return_value=clamp))
 
-        result = _make_list_content(gtk, search_revealer, stack)
+        result = _make_list_content(gtk, adw, search_revealer, stack)
 
         self.assertIs(result, content)
         search_revealer.set_margin_top.assert_called_once_with(12)
@@ -223,10 +226,82 @@ class AliasDataTests(unittest.TestCase):
         search_revealer.set_margin_start.assert_called_once_with(12)
         search_revealer.set_margin_end.assert_called_once_with(12)
         search_revealer.set_hexpand.assert_called_once_with(True)
+        clamp.set_child.assert_called_once_with(search_revealer)
         content.append.assert_has_calls([
-            call(search_revealer),
+            call(clamp),
             call(stack),
         ])
+
+    def test_list_scroller_contains_clamped_list(self):
+        list_box = Mock()
+        clamp = Mock()
+        scroller = Mock()
+        gtk = SimpleNamespace(ScrolledWindow=Mock(return_value=scroller))
+        adw = SimpleNamespace(Clamp=Mock(return_value=clamp))
+
+        self.assertIs(_make_list_scroller(gtk, adw, list_box), scroller)
+        clamp.set_child.assert_called_once_with(list_box)
+        scroller.set_child.assert_called_once_with(clamp)
+        scroller.set_vexpand.assert_called_once_with(True)
+
+    def test_list_and_search_match_preferences_width_when_resized(self):
+        try:
+            import gi
+
+            gi.require_version("Gtk", "4.0")
+            gi.require_version("Adw", "1")
+            from gi.repository import Adw, Gtk, Pango
+        except (ImportError, ValueError):
+            self.skipTest("GTK 4 and libadwaita introspection are unavailable")
+
+        if not Gtk.init_check():
+            self.skipTest("GTK display is unavailable")
+        Adw.init()
+
+        for width in (360, 720, 1400):
+            with self.subTest(width=width):
+                entry = Gtk.SearchEntry()
+                revealer = Gtk.Revealer()
+                revealer.set_child(entry)
+                revealer.set_reveal_child(True)
+                list_box = Gtk.ListBox()
+                list_box.add_css_class("boxed-list")
+                for side in ("top", "bottom", "start", "end"):
+                    getattr(list_box, f"set_margin_{side}")(12)
+                for _ in range(30):
+                    label = Gtk.Label(label="A very long application name " * 8)
+                    label.set_ellipsize(Pango.EllipsizeMode.END)
+                    list_box.append(label)
+                scroller = _make_list_scroller(Gtk, Adw, list_box)
+                stack = Gtk.Stack()
+                stack.add_named(scroller, "list")
+                empty_page = Adw.StatusPage(title="Empty")
+                stack.add_named(empty_page, "empty")
+                content = _make_list_content(Gtk, Adw, revealer, stack)
+                content.allocate(width, 600, -1, None)
+
+                page = Adw.PreferencesPage()
+                group = Adw.PreferencesGroup(title="Settings")
+                group.add(Adw.ActionRow(title="Setting"))
+                page.add(group)
+                page.allocate(width, 600, -1, None)
+
+                def bounds(widget, ancestor):
+                    success, rect = widget.compute_bounds(ancestor)
+                    self.assertTrue(success)
+                    return rect.get_x(), rect.get_width()
+
+                expected = bounds(group, page)
+                self.assertEqual(bounds(list_box, content), expected)
+                self.assertEqual(bounds(entry, content), expected)
+                self.assertEqual(scroller.get_width(), width)
+                self.assertGreater(
+                    scroller.get_vadjustment().get_upper(),
+                    scroller.get_vadjustment().get_page_size(),
+                )
+                stack.set_visible_child_name("empty")
+                content.allocate(width, 600, -1, None)
+                self.assertEqual(bounds(empty_page, content), (0.0, float(width)))
 
 
     def test_custom_aliases_are_discovered_without_a_manifest(self):
