@@ -37,8 +37,23 @@ msgstr "Aplicaciones del usuario"
 msgid "System apps"
 msgstr "Aplicaciones del sistema"
 
-msgid "Filter by Flatpak installation"
-msgstr "Filtrar por instalación de Flatpak"
+msgid "Filter apps"
+msgstr "Filtrar aplicaciones"
+
+msgid "Apps with commands"
+msgstr "Aplicaciones con comandos"
+
+msgid "All installed apps"
+msgstr "Todas las aplicaciones instaladas"
+
+msgid "No apps found"
+msgstr "No se encontraron aplicaciones"
+
+msgid "Could not save app filter"
+msgstr "No se pudo guardar el filtro de aplicaciones"
+
+msgid "Could not load app filter"
+msgstr "No se pudo cargar el filtro de aplicaciones"
 
 #, python-format
 msgid "Show commands for %(app)s"

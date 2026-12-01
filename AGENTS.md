@@ -54,7 +54,9 @@ intentional, and update this guide when the project conventions change.
   that app by setting per-alias values; it must not change the app-level
   override. The Settings factory reset restores the scope's default policy and
   clears app and alias enable/disable overrides while preserving custom alias
-  definitions.
+  definitions and the persistent app visibility filter. The independent
+  visibility filter defaults to apps with commands and can show all installed
+  apps for custom-command creation.
 - Validate app IDs and aliases before using them as filenames or launcher
   paths. Be careful when generating shell scripts: preserve argument
   forwarding and safely handle values that could alter shell syntax.

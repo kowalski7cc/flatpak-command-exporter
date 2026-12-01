@@ -7,9 +7,13 @@ from dataclasses import dataclass
 from ..api.models import ExportedAlias as _ExportedAlias
 from ..config import AliasConfig as _AliasConfig
 from .accessibility import set_accessible_label, set_decorative
-from .data import _make_app_icon, get_aliases_by_scope, get_project_details
+from .data import (
+	_AppInfo, _make_app_icon, get_aliases_by_scope, get_apps_by_scope,
+	get_project_details,
+)
 from .i18n import _
 from .menu import create_main_menu
+from .preferences import load_show_all_apps, save_show_all_apps
 from .settings import show_settings
 
 
@@ -21,7 +25,7 @@ class _AliasRow:
 
 @dataclass(slots=True)
 class _AppGroup:
-    record: _ExportedAlias | None
+    record: _ExportedAlias | _AppInfo | None
     records: list[
         tuple[tuple[str, str, str, str, str], _ExportedAlias, set[str]]
     ]
@@ -111,13 +115,13 @@ def _make_search_controls(Gtk, search_text: str, search_visible: bool):
 	return search_entry, search_button, search_revealer
 
 
-def _make_scope_filter_controls(Gtk, selected_scope: int):
+def _make_scope_filter_controls(Gtk, selected_scope: int, show_all_apps: bool):
 	scope_button = Gtk.MenuButton()
 	scope_button.set_icon_name("view-reveal-symbolic")
 	scope_button.set_size_request(40, 40)
-	scope_button.set_tooltip_text(_("Filter by Flatpak installation"))
+	scope_button.set_tooltip_text(_("Filter apps"))
 	set_accessible_label(
-		scope_button, Gtk, _("Filter by Flatpak installation")
+		scope_button, Gtk, _("Filter apps")
 	)
 	scope_choices_box = Gtk.Box(
 		orientation=Gtk.Orientation.VERTICAL, spacing=4
@@ -136,10 +140,21 @@ def _make_scope_filter_controls(Gtk, selected_scope: int):
 		choice.set_active(index == selected_scope)
 		scope_choices_box.append(choice)
 		scope_choices.append(choice)
+	scope_choices_box.append(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL))
+	app_choices = []
+	for index, label in enumerate(
+		[_("Apps with commands"), _("All installed apps")]
+	):
+		choice = Gtk.CheckButton(label=label)
+		if app_choices:
+			choice.set_group(app_choices[0])
+		choice.set_active(bool(index) == show_all_apps)
+		scope_choices_box.append(choice)
+		app_choices.append(choice)
 	scope_popover = Gtk.Popover()
 	scope_popover.set_child(scope_choices_box)
 	scope_button.set_popover(scope_popover)
-	return scope_button, scope_choices
+	return scope_button, scope_choices, app_choices
 
 
 def _make_header_controls(
@@ -192,7 +207,7 @@ def _make_custom_alias_remove_button(record: _ExportedAlias, Gtk):
 	return button
 
 
-def _make_custom_alias_add_button(record: _ExportedAlias, Gtk):
+def _make_custom_alias_add_button(record: _ExportedAlias | _AppInfo, Gtk):
 	button = Gtk.Button.new_from_icon_name("list-add-symbolic")
 	button.set_tooltip_text(_("Add custom command"))
 	button.set_valign(Gtk.Align.CENTER)
@@ -206,7 +221,7 @@ def _make_custom_alias_add_button(record: _ExportedAlias, Gtk):
 
 def _show_add_custom_alias_dialog(
 	parent,
-	record: _ExportedAlias,
+	record: _ExportedAlias | _AppInfo,
 	exporter,
 	on_saved,
 	report_error,
@@ -353,6 +368,7 @@ def _confirm_custom_alias_removal(
 
 def _group_app_aliases(
     aliases_by_scope: Mapping[str, Sequence[_ExportedAlias]],
+    apps_by_scope: Mapping[str, Sequence[_AppInfo]] | None = None,
 ) -> dict[str, _AppGroup]:
 	rows_by_ref = {}
 	for filter_scope, scope_records in aliases_by_scope.items():
@@ -391,7 +407,124 @@ def _group_app_aliases(
 		if "all" in row.scopes:
 			group.record = record
 
-	return app_groups
+	for filter_scope, apps in (apps_by_scope or {}).items():
+		for app in apps:
+			group = app_groups.setdefault(
+				app.app_id, _AppGroup(record=None, records=[], scopes=set())
+			)
+			group.scopes.add(filter_scope)
+			if group.record is None or filter_scope == "all":
+				group.record = app
+
+	return dict(sorted(
+		app_groups.items(),
+		key=lambda item: (
+			(item[1].record or item[1].records[0][1]).app_name.casefold(),
+			item[0].casefold(),
+		),
+	))
+
+
+def _make_empty_app_container(Gtk):
+	container = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+	# Reserve the theme's expander width without exposing an interactive control.
+	placeholder = Gtk.Expander()
+	placeholder.set_label_widget(Gtk.Box())
+	placeholder.set_opacity(0)
+	placeholder.set_can_target(False)
+	placeholder.set_focusable(False)
+	set_decorative(placeholder, Gtk)
+	container.append(placeholder)
+	return container
+
+
+def _set_app_row_expandable(row, expandable: bool) -> None:
+	expander = row._app_expander
+	header = row._app_header
+	empty_container = row._app_empty_container
+	if expandable and row.get_child() is not expander:
+		row.set_child(None)
+		empty_container.remove(header)
+		expander.set_label_widget(header)
+		row.set_child(expander)
+	elif not expandable and row.get_child() is expander:
+		expander.set_expanded(False)
+		expander.set_label_widget(None)
+		row.set_child(None)
+		empty_container.append(header)
+		row.set_child(empty_container)
+
+
+def _update_app_list(
+	rows,
+	query: str,
+	selected_scope: str,
+	show_all_apps: bool,
+	stack,
+	empty_page,
+) -> None:
+	query = query.strip().casefold()
+	visible_count = 0
+	for row in rows:
+		scope_visible = selected_scope in row._view_scopes
+		metadata_matches = not query or query in row._search_metadata
+		command_matches = []
+		has_commands = False
+		for command_row, command_search_text, command_scopes in row._command_rows:
+			in_scope = selected_scope in command_scopes
+			has_commands |= in_scope
+			command_visible = in_scope and (
+				not query or metadata_matches or query in command_search_text
+			)
+			command_row.set_visible(command_visible)
+			command_matches.append(command_visible)
+		row._app_switch.set_sensitive(has_commands)
+		_set_app_row_expandable(row, has_commands)
+		group_visible = (
+			scope_visible
+			and (show_all_apps or has_commands)
+			and (metadata_matches or any(command_matches))
+		)
+		row.set_visible(group_visible)
+		visible_count += group_visible
+
+	if visible_count:
+		stack.set_visible_child_name("list")
+	else:
+		if show_all_apps:
+			empty_page.set_title(_("No apps found"))
+		elif query:
+			empty_page.set_title(_("No aliases found"))
+		else:
+			empty_page.set_title({
+				"all": _("No exported aliases"),
+				"user": _("No user aliases"),
+				"system": _("No system aliases"),
+			}[selected_scope])
+		stack.set_visible_child_name("empty")
+
+
+def _connect_app_filter_choices(choices, show_all_apps: bool, on_change, report_error):
+	saved_state = [show_all_apps]
+	updating = [False]
+	for index, choice in enumerate(choices):
+		def update_app_filter(button, selected: bool = bool(index)) -> None:
+			if not button.get_active() or updating[0]:
+				return
+			try:
+				save_show_all_apps(selected)
+			except (OSError, ValueError) as error:
+				updating[0] = True
+				try:
+					choices[int(saved_state[0])].set_active(True)
+				finally:
+					updating[0] = False
+				report_error(_("Could not save app filter"), error)
+				return
+			saved_state[0] = selected
+			on_change(selected)
+
+		choice.connect("toggled", update_app_filter)
 
 
 def main() -> None:
@@ -441,7 +574,14 @@ def main() -> None:
 
 		def on_activate(self, _application: object) -> None:
 			aliases_by_scope = get_aliases_by_scope(exporter)
-			app_groups = _group_app_aliases(aliases_by_scope)
+			app_groups = _group_app_aliases(aliases_by_scope, get_apps_by_scope())
+			preference_error = None
+			if not hasattr(self, "show_all_apps"):
+				try:
+					self.show_all_apps = load_show_all_apps()
+				except (OSError, ValueError) as error:
+					self.show_all_apps = False
+					preference_error = error
 			window = getattr(self, "window", None)
 			search_text = (
 				self.search_entry.get_text()
@@ -494,8 +634,8 @@ def main() -> None:
 			self.search_entry = search_entry
 			self.search_revealer = search_revealer
 
-			scope_button, scope_choices = _make_scope_filter_controls(
-				Gtk, selected_scope
+			scope_button, scope_choices, app_choices = _make_scope_filter_controls(
+				Gtk, selected_scope, self.show_all_apps
 			)
 			header.pack_end(
 				_make_header_controls(
@@ -563,6 +703,7 @@ def main() -> None:
 				header = Gtk.Box(
 					orientation=Gtk.Orientation.HORIZONTAL, spacing=12
 				)
+				header.set_hexpand(True)
 				header.set_margin_top(8)
 				header.set_margin_bottom(8)
 				header.set_margin_start(8)
@@ -570,12 +711,13 @@ def main() -> None:
 				header.append(app_icon)
 				header.append(labels)
 
-				app_setting = _app_commands_enabled(
-					exporter.config,
-					list(app_commands[record.app_id].values()),
+				all_command_records = list(app_commands.get(record.app_id, {}).values())
+				app_setting = bool(all_command_records) and _app_commands_enabled(
+					exporter.config, all_command_records,
 				)
 				app_switch = Gtk.Switch()
 				app_switch.set_active(app_setting)
+				app_switch.set_sensitive(bool(all_command_records))
 				app_switch.set_valign(Gtk.Align.CENTER)
 				app_switch.set_tooltip_text(
 					_("Enable or disable every exported command in this app")
@@ -592,13 +734,13 @@ def main() -> None:
 				header.append(app_switch)
 				app_switches.append((
 					app_switch,
-					list(app_commands[record.app_id].values()),
+					all_command_records,
 					record,
 				))
 
 				def open_add_custom_alias_dialog(
 					_button: object,
-					record: _ExportedAlias = record,
+					record: _ExportedAlias | _AppInfo = record,
 				) -> None:
 					_show_add_custom_alias_dialog(
 						window,
@@ -715,6 +857,10 @@ def main() -> None:
 					record.installation_scope,
 				)).casefold()
 				row._view_scopes = group.scopes
+				row._app_switch = app_switch
+				row._app_expander = expander
+				row._app_header = header
+				row._app_empty_container = _make_empty_app_container(Gtk)
 				rows.append(row)
 				list_box.append(row)
 
@@ -731,49 +877,13 @@ def main() -> None:
 			toolbar.set_content(content)
 
 			def update_search(*_args: object) -> None:
-				query = search_entry.get_text().strip().casefold()
 				selected_scope = ("all", "user", "system")[
 					self.selected_scope
 				]
-				visible_count = 0
-				for row in rows:
-					scope_visible = selected_scope in row._view_scopes
-					metadata_matches = not query or query in row._search_metadata
-					command_matches = []
-					for (
-						command_row,
-						command_search_text,
-						command_scopes,
-					) in row._command_rows:
-						command_visible = (
-							selected_scope in command_scopes
-							and (
-								not query
-								or metadata_matches
-								or query in command_search_text
-							)
-						)
-						command_row.set_visible(command_visible)
-						command_matches.append(command_visible)
-
-					group_visible = scope_visible and (
-						metadata_matches or any(command_matches)
-					)
-					row.set_visible(group_visible)
-					visible_count += group_visible
-
-				if visible_count:
-					stack.set_visible_child_name("list")
-				else:
-					if query:
-						empty_page.set_title(_("No aliases found"))
-					else:
-						empty_page.set_title({
-							"all": _("No exported aliases"),
-							"user": _("No user aliases"),
-							"system": _("No system aliases"),
-						}[selected_scope])
-					stack.set_visible_child_name("empty")
+				_update_app_list(
+					rows, search_entry.get_text(), selected_scope,
+					self.show_all_apps, stack, empty_page,
+				)
 
 			search_entry.connect("search-changed", update_search)
 			for index, choice in enumerate(scope_choices):
@@ -797,6 +907,17 @@ def main() -> None:
 			def report_error(message: str, error: Exception) -> None:
 				logging.error("%s: %s", message, error)
 				self.toast_overlay.add_toast(Adw.Toast.new(f"{message}: {error}"))
+
+			if preference_error is not None:
+				report_error(_("Could not load app filter"), preference_error)
+
+			def set_app_filter(show_all_apps: bool) -> None:
+				self.show_all_apps = show_all_apps
+				update_search()
+
+			_connect_app_filter_choices(
+				app_choices, self.show_all_apps, set_app_filter, report_error
+			)
 
 			def refresh_main_window(
 				error: Exception | None = None,
@@ -843,7 +964,7 @@ def main() -> None:
 							switch_record.arch,
 						)
 					]
-					app_setting = _app_commands_enabled(
+					app_setting = bool(command_records) and _app_commands_enabled(
 						exporter.config, command_records
 					)
 					app_switch.handler_block(handler_id)

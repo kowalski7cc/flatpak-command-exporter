@@ -37,8 +37,23 @@ msgstr "Felhasználói alkalmazások"
 msgid "System apps"
 msgstr "Rendszeralkalmazások"
 
-msgid "Filter by Flatpak installation"
-msgstr "Szűrés Flatpak-telepítés szerint"
+msgid "Filter apps"
+msgstr "Alkalmazások szűrése"
+
+msgid "Apps with commands"
+msgstr "Parancsokkal rendelkező alkalmazások"
+
+msgid "All installed apps"
+msgstr "Összes telepített alkalmazás"
+
+msgid "No apps found"
+msgstr "Nem található alkalmazás"
+
+msgid "Could not save app filter"
+msgstr "Nem sikerült menteni az alkalmazásszűrőt"
+
+msgid "Could not load app filter"
+msgstr "Nem sikerült betölteni az alkalmazásszűrőt"
 
 #, python-format
 msgid "Show commands for %(app)s"

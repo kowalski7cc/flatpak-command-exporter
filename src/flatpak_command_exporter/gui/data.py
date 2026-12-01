@@ -4,13 +4,31 @@ import os
 import tomllib
 from pathlib import Path
 from collections.abc import Iterable
+from dataclasses import dataclass
 
 from ..api import ExportedAlias as _ExportedAlias
 from ..api import FlatpakCommandExporter as _FlatpakCommandExporter
+from ..api.metadata import (
+	get_desktop_id_from_metainfo,
+	get_pretty_name_from_metainfo,
+	load_metainfo,
+)
+from ..api.refs import _get_installed_refs, _get_preferred_app_refs
+
+
+@dataclass(frozen=True)
+class _AppInfo:
+	app_id: str
+	app_name: str
+	arch: str
+	branch: str
+	installation_path: str
+	desktop_id: str
+	installation_scope: str
 
 
 def find_desktop_file(
-	record: _ExportedAlias, data_dirs: Iterable[str] | None = None
+	record: _ExportedAlias | _AppInfo, data_dirs: Iterable[str] | None = None
 ) -> str | None:
 	"""Find the exported desktop entry for a Flatpak alias record."""
 	application_dirs = []
@@ -49,7 +67,7 @@ def find_desktop_file(
 
 
 def get_exported_icon(
-	record: _ExportedAlias, data_dirs: Iterable[str] | None = None
+	record: _ExportedAlias | _AppInfo, data_dirs: Iterable[str] | None = None
 ) -> str | None:
 	desktop_file = find_desktop_file(record, data_dirs)
 	if desktop_file is None:
@@ -129,8 +147,36 @@ def get_aliases_by_scope(
 	}
 
 
+def get_apps_by_scope() -> dict[str, list[_AppInfo]]:
+	"""Return each installation's preferred current application refs."""
+	apps_by_scope = {}
+	for view_scope, scope, include_system in (
+		("all", "user", True),
+		("user", "user", False),
+		("system", "system", False),
+	):
+		refs = _get_installed_refs(scope=scope, include_system=include_system)
+		apps = []
+		for preferred in _get_preferred_app_refs(refs, scope).values():
+			installed = preferred[0]
+			ref = installed.ref
+			app_id, arch, branch = ref.get_name(), ref.get_arch(), ref.get_branch()
+			metainfo = load_metainfo(installed.installation_path, app_id, arch, branch)
+			apps.append(_AppInfo(
+				app_id=app_id,
+				app_name=get_pretty_name_from_metainfo(metainfo) or app_id,
+				arch=arch,
+				branch=branch,
+				installation_path=installed.installation_path,
+				desktop_id=get_desktop_id_from_metainfo(metainfo, app_id),
+				installation_scope=installed.scope,
+			))
+		apps_by_scope[view_scope] = apps
+	return apps_by_scope
+
+
 def _make_app_icon(
-	record: _ExportedAlias,
+	record: _ExportedAlias | _AppInfo,
 	Gtk,
 	Gdk,
 	GLib,

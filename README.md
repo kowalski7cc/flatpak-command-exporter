@@ -288,11 +288,15 @@ flatlink
 The window lists one expandable row per app ID, showing the current ref's
 commands. The All filter prefers a user installation when available; the
 User/System filters show the current ref from that installation. Each app has
-a switch for its default setting; individual alias settings take precedence
-over the app and global defaults. Expand an app to see each alias, its command,
+a switch for its commands; individual alias settings take precedence over the
+app and global defaults. Expand an app to see each alias, its command,
 and its enable/disable switch. In the header bar, use the search button to
 reveal a search field above the app list, then the filter menu to
-choose All, User, or System apps; the hamburger menu follows them. Alias
+choose All, User, or System apps. A separate filter shows apps with commands
+by default, including disabled and custom commands; select **All installed
+apps** to also show apps without commands. This choice is remembered across
+restarts. An app without commands in the selected installation has no expand
+arrow and its switch is disabled. The hamburger menu follows the filter. Alias
 switches store per-command user overrides.
 The app switch enables or disables all commands in that app together without
 changing its app-level override. These settings also apply to system-installed
@@ -310,7 +314,7 @@ to every ref of that app.
 The remove button clears the app override and returns to the global default.
 Use **Reset to factory defaults** to restore the default export policy and
 clear app and command-level enable/disable overrides. Custom alias definitions
-are preserved.
+and the app visibility filter are preserved.
 The refresh button exports all user commands, like `flatshell export --user`.
 Settings also includes the About window with version and author information
 from the project metadata.

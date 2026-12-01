@@ -22,7 +22,13 @@ from flatpak_command_exporter.gui.accessibility import (
 )
 from flatpak_command_exporter.gui.data import (
     get_aliases_by_scope,
+    get_apps_by_scope,
     get_app_ref_choices,
+)
+from flatpak_command_exporter.gui import data as gui_data
+from flatpak_command_exporter.gui.preferences import (
+    load_show_all_apps,
+    save_show_all_apps,
 )
 from flatpak_command_exporter.gui.menu import create_main_menu
 from flatpak_command_exporter.gui.settings import (
@@ -35,11 +41,14 @@ from flatpak_command_exporter.gui.settings import (
 )
 from flatpak_command_exporter.gui.application import (
     _app_commands_enabled,
+    _connect_app_filter_choices,
+    _update_app_list,
     _configure_ellipsized_label,
     _confirm_custom_alias_removal,
     _group_app_aliases,
     _make_custom_alias_add_button,
     _make_custom_alias_remove_button,
+    _make_empty_app_container,
     _make_header_controls,
     _make_list_content,
     _make_list_scroller,
@@ -155,20 +164,21 @@ class AliasDataTests(unittest.TestCase):
             MenuButton=Mock(return_value=button),
             Box=Mock(return_value=box),
             CheckButton=Mock(side_effect=make_choice),
+            Separator=Mock(return_value=Mock()),
             Popover=Mock(return_value=popover),
-            Orientation=SimpleNamespace(VERTICAL=object()),
+            Orientation=SimpleNamespace(VERTICAL=object(), HORIZONTAL=object()),
             AccessibleProperty=SimpleNamespace(LABEL=accessible_label),
         )
 
-        button, choices = _make_scope_filter_controls(gtk, 1)
+        button, choices, app_choices = _make_scope_filter_controls(gtk, 1, False)
 
         button.set_icon_name.assert_called_once_with("view-reveal-symbolic")
         button.set_size_request.assert_called_once_with(40, 40)
         button.set_tooltip_text.assert_called_once_with(
-            "Filter by Flatpak installation"
+            "Filter apps"
         )
         button.update_property.assert_called_once_with(
-            [accessible_label], ["Filter by Flatpak installation"]
+            [accessible_label], ["Filter apps"]
         )
         self.assertEqual(
             [choice.label for choice in choices],
@@ -179,9 +189,259 @@ class AliasDataTests(unittest.TestCase):
         )
         for choice in choices[1:]:
             choice.set_group.assert_called_once_with(choices[0])
-        box.append.assert_has_calls([call(choice) for choice in choices])
+        self.assertEqual(
+            [choice.label for choice in app_choices],
+            ["Apps with commands", "All installed apps"],
+        )
+        self.assertEqual([choice.active for choice in app_choices], [True, False])
+        app_choices[1].set_group.assert_called_once_with(app_choices[0])
+        box.append.assert_has_calls([
+            *(call(choice) for choice in choices),
+            call(gtk.Separator.return_value),
+            *(call(choice) for choice in app_choices),
+        ])
         popover.set_child.assert_called_once_with(box)
         button.set_popover.assert_called_once_with(popover)
+
+    def test_app_filter_combines_scope_commands_and_search(self):
+        command = Mock()
+        empty = Mock()
+        empty._view_scopes = {"all", "user"}
+        empty._search_metadata = "empty app"
+        empty._command_rows = []
+        empty._app_switch = Mock()
+        empty._app_expander = Mock()
+        empty._app_header = Mock()
+        empty._app_empty_container = Mock()
+        empty.get_child.return_value = empty._app_expander
+        app = Mock()
+        app._view_scopes = {"all", "user", "system"}
+        app._search_metadata = "example app"
+        app._command_rows = [(command, "custom tool", {"all", "system"})]
+        app._app_switch = Mock()
+        app._app_expander = Mock()
+        app._app_header = Mock()
+        app._app_empty_container = Mock()
+        app.get_child.return_value = app._app_expander
+        stack, page = Mock(), Mock()
+        rows = [empty, app]
+
+        _update_app_list(rows, "", "all", False, stack, page)
+        empty.set_visible.assert_called_with(False)
+        empty._app_switch.set_sensitive.assert_called_with(False)
+        app.set_visible.assert_called_with(True)
+        app._app_switch.set_sensitive.assert_called_with(True)
+        command.set_visible.assert_called_with(True)
+
+        _update_app_list(rows, "", "user", True, stack, page)
+        empty.set_visible.assert_called_with(True)
+        app.set_visible.assert_called_with(True)
+        app._app_switch.set_sensitive.assert_called_with(False)
+        command.set_visible.assert_called_with(False)
+
+        _update_app_list(rows, "CUSTOM", "system", False, stack, page)
+        empty.set_visible.assert_called_with(False)
+        app.set_visible.assert_called_with(True)
+        command.set_visible.assert_called_with(True)
+
+        _update_app_list(rows, "missing", "all", True, stack, page)
+        empty.set_visible.assert_called_with(False)
+        app.set_visible.assert_called_with(False)
+        stack.set_visible_child_name.assert_called_with("empty")
+        page.set_title.assert_called_with("No apps found")
+
+    def test_expander_only_appears_when_selected_scope_has_commands(self):
+        try:
+            import gi
+
+            gi.require_version("Gtk", "4.0")
+            from gi.repository import Gtk
+        except (ImportError, ValueError):
+            self.skipTest("GTK 4 introspection is unavailable")
+        if not Gtk.init_check():
+            self.skipTest("GTK display is unavailable")
+
+        row = Gtk.ListBoxRow()
+        expander = Gtk.Expander()
+        header = Gtk.Box()
+        add_button = Gtk.Button(label="Add")
+        header.append(add_button)
+        expander.set_label_widget(header)
+        command = Gtk.Label(label="custom")
+        expander.set_child(command)
+        row.set_child(expander)
+        row._app_expander = expander
+        row._app_header = header
+        row._app_empty_container = _make_empty_app_container(Gtk)
+        row._view_scopes = {"all", "user", "system"}
+        row._search_metadata = "example"
+        row._command_rows = [(command, "custom", {"all", "system"})]
+        row._app_switch = Gtk.Switch()
+        stack, page = Mock(), Mock()
+
+        _update_app_list([row], "", "user", True, stack, page)
+        self.assertIs(row.get_child(), row._app_empty_container)
+        self.assertIs(header.get_parent(), row._app_empty_container)
+        self.assertIs(add_button.get_parent(), header)
+        self.assertFalse(row._app_switch.get_sensitive())
+        placeholder = row._app_empty_container.get_first_child()
+        self.assertEqual(placeholder.get_opacity(), 0)
+        self.assertFalse(placeholder.get_focusable())
+        self.assertFalse(placeholder.get_can_target())
+        self.assertEqual(placeholder.get_accessible_role(), Gtk.AccessibleRole.PRESENTATION)
+
+        _update_app_list([row], "", "system", True, stack, page)
+        self.assertIs(row.get_child(), expander)
+        self.assertIs(expander.get_label_widget(), header)
+        self.assertTrue(row._app_switch.get_sensitive())
+        self.assertTrue(command.get_visible())
+
+        _update_app_list([row], "no match", "system", True, stack, page)
+        self.assertIs(row.get_child(), expander)
+        _update_app_list([row], "", "user", True, stack, page)
+        self.assertIs(row.get_child(), row._app_empty_container)
+        self.assertIs(add_button.get_parent(), header)
+
+    def test_commandless_rows_align_with_expandable_rows(self):
+        try:
+            import gi
+
+            gi.require_version("Gtk", "4.0")
+            from gi.repository import Gtk
+        except (ImportError, ValueError):
+            self.skipTest("GTK 4 introspection is unavailable")
+        if not Gtk.init_check():
+            self.skipTest("GTK display is unavailable")
+
+        original_direction = Gtk.Widget.get_default_direction()
+        try:
+            for direction in (Gtk.TextDirection.LTR, Gtk.TextDirection.RTL):
+                Gtk.Widget.set_default_direction(direction)
+                container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+                rows, icons, buttons = [], [], []
+                for scopes in ({"all", "system"}, {"all", "user", "system"}):
+                    row = Gtk.ListBoxRow()
+                    expander = Gtk.Expander()
+                    header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+                    header.set_hexpand(True)
+                    header.set_margin_start(8)
+                    header.set_margin_end(8)
+                    icon = Gtk.Image.new_from_icon_name("application-x-executable-symbolic")
+                    icon.set_pixel_size(48)
+                    title = Gtk.Label(label="Example")
+                    title.set_hexpand(True)
+                    button = Gtk.Button(label="Add")
+                    for child in (icon, title, button):
+                        header.append(child)
+                    expander.set_label_widget(header)
+                    command = Gtk.Label(label="command")
+                    expander.set_child(command)
+                    row.set_child(expander)
+                    row._app_expander = expander
+                    row._app_header = header
+                    row._app_empty_container = _make_empty_app_container(Gtk)
+                    row._view_scopes = {"all", "user", "system"}
+                    row._search_metadata = "example"
+                    row._command_rows = [(command, "command", scopes)]
+                    row._app_switch = Gtk.Switch()
+                    container.append(row)
+                    rows.append(row)
+                    icons.append(icon)
+                    buttons.append(button)
+
+                _update_app_list(rows, "", "user", True, Mock(), Mock())
+                for width in (360, 720):
+                    container.measure(Gtk.Orientation.VERTICAL, width)
+                    container.allocate(width, 200, -1, None)
+                    for widgets in (icons, buttons):
+                        positions = []
+                        for widget in widgets:
+                            success, rect = widget.compute_bounds(container)
+                            self.assertTrue(success)
+                            positions.append(rect.origin.x)
+                        self.assertEqual(positions[0], positions[1], (direction, width))
+        finally:
+            Gtk.Widget.set_default_direction(original_direction)
+
+    def test_app_filter_preference_defaults_and_survives_reload(self):
+        with tempfile.TemporaryDirectory() as config_home:
+            with patch.dict(os.environ, {"XDG_CONFIG_HOME": config_home}):
+                self.assertFalse(load_show_all_apps())
+                save_show_all_apps(True)
+                self.assertTrue(load_show_all_apps())
+                save_show_all_apps(False)
+                self.assertFalse(load_show_all_apps())
+
+    def test_invalid_app_filter_preference_is_reported(self):
+        with tempfile.TemporaryDirectory() as config_home:
+            with patch.dict(os.environ, {"XDG_CONFIG_HOME": config_home}):
+                save_show_all_apps(True)
+                path = Path(config_home) / "flatpak-command-exporter" / "flatlink.json"
+                path.write_text('{"show_all_apps": "yes"}', encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Invalid Flatlink preferences"):
+                    load_show_all_apps()
+                path.write_text("{", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Could not read"):
+                    load_show_all_apps()
+
+    def test_app_filter_write_error_is_reported_and_preserves_value(self):
+        with tempfile.TemporaryDirectory() as config_home:
+            with patch.dict(os.environ, {"XDG_CONFIG_HOME": config_home}):
+                save_show_all_apps(True)
+                with patch("flatpak_command_exporter.gui.preferences.os.replace",
+                           side_effect=OSError("write failed")):
+                    with self.assertRaisesRegex(OSError, "write failed"):
+                        save_show_all_apps(False)
+                self.assertTrue(load_show_all_apps())
+
+    def test_app_filter_choice_saves_then_updates_and_restores_on_error(self):
+        choices = [Mock(), Mock()]
+        on_change, report_error = Mock(), Mock()
+        _connect_app_filter_choices(choices, False, on_change, report_error)
+        select_all = choices[1].connect.call_args.args[1]
+        choices[1].get_active.return_value = True
+        with patch("flatpak_command_exporter.gui.application.save_show_all_apps") as save:
+            select_all(choices[1])
+            save.assert_called_once_with(True)
+        on_change.assert_called_once_with(True)
+
+        select_commands = choices[0].connect.call_args.args[1]
+        choices[0].get_active.return_value = True
+        error = OSError("write failed")
+        with patch("flatpak_command_exporter.gui.application.save_show_all_apps",
+                   side_effect=error):
+            select_commands(choices[0])
+        choices[1].set_active.assert_called_once_with(True)
+        report_error.assert_called_once_with("Could not save app filter", error)
+        on_change.assert_called_once_with(True)
+
+    def test_real_gtk_filter_choices_keep_groups_independent(self):
+        try:
+            import gi
+
+            gi.require_version("Gtk", "4.0")
+            from gi.repository import Gtk
+        except (ImportError, ValueError):
+            self.skipTest("GTK 4 introspection is unavailable")
+        if not Gtk.init_check():
+            self.skipTest("GTK display is unavailable")
+
+        _button, scopes, choices = _make_scope_filter_controls(Gtk, 1, False)
+        on_change, report_error = Mock(), Mock()
+        with tempfile.TemporaryDirectory() as config_home:
+            with patch.dict(os.environ, {"XDG_CONFIG_HOME": config_home}):
+                _connect_app_filter_choices(choices, False, on_change, report_error)
+                choices[1].set_active(True)
+                self.assertTrue(load_show_all_apps())
+                self.assertTrue(scopes[1].get_active())
+                on_change.assert_called_once_with(True)
+                with patch("flatpak_command_exporter.gui.application.save_show_all_apps",
+                           side_effect=OSError("write failed")):
+                    choices[0].set_active(True)
+                self.assertTrue(choices[1].get_active())
+                self.assertFalse(choices[0].get_active())
+                self.assertTrue(load_show_all_apps())
+                report_error.assert_called_once()
 
     def test_header_controls_are_ordered_search_filter_hamburger(self):
         controls = Mock()
@@ -744,6 +1004,103 @@ class AliasDataTests(unittest.TestCase):
                 "system": {"system"},
             },
         )
+
+    def test_commandless_apps_follow_preferred_refs_and_scope(self):
+        class Ref:
+            def __init__(self, app_id, branch):
+                self.app_id, self.branch = app_id, branch
+
+            def get_name(self):
+                return self.app_id
+
+            def get_arch(self):
+                return "x86_64"
+
+            def get_branch(self):
+                return self.branch
+
+        user_ref = Ref("org.example.Shared", "beta")
+        system_ref = Ref("org.example.Shared", "stable")
+        only_system = Ref("org.example.Empty", "stable")
+        user_installation = SimpleNamespace(
+            get_current_installed_app=lambda _app, _cancel: user_ref
+        )
+        system_installation = SimpleNamespace(
+            get_current_installed_app=lambda app, _cancel: (
+                system_ref if app == "org.example.Shared" else only_system
+            )
+        )
+        user = _InstalledRef(user_ref, user_installation, "/user", "user")
+        system = _InstalledRef(system_ref, system_installation, "/system", "system")
+        empty = _InstalledRef(only_system, system_installation, "/system", "system")
+
+        def refs(*, scope, include_system):
+            if scope == "system":
+                return [system, empty]
+            return [user, system, empty] if include_system else [user]
+
+        with (
+            patch.object(gui_data, "_get_installed_refs", side_effect=refs),
+            patch.object(gui_data, "load_metainfo", return_value=None),
+        ):
+            apps = get_apps_by_scope()
+
+        self.assertEqual(
+            [(app.app_id, app.branch, app.installation_scope) for app in apps["all"]],
+            [("org.example.Shared", "beta", "user"),
+             ("org.example.Empty", "stable", "system")],
+        )
+        self.assertEqual([app.app_id for app in apps["user"]], ["org.example.Shared"])
+        self.assertEqual(
+            [(app.app_id, app.branch) for app in apps["system"]],
+            [("org.example.Shared", "stable"), ("org.example.Empty", "stable")],
+        )
+        groups = _group_app_aliases({"all": [], "user": [], "system": []}, apps)
+        self.assertEqual(groups["org.example.Empty"].records, [])
+        self.assertEqual(groups["org.example.Empty"].scopes, {"all", "system"})
+        self.assertEqual(groups["org.example.Shared"].record, apps["all"][0])
+
+    def test_commandless_app_remains_discoverable_after_custom_alias_removal(self):
+        ref = SimpleNamespace(
+            get_name=lambda: "org.example.Empty",
+            get_arch=lambda: "x86_64",
+            get_branch=lambda: "stable",
+        )
+        installation = SimpleNamespace(
+            get_current_installed_app=lambda _app, _cancel: ref
+        )
+        installed = _InstalledRef(ref, installation, "/user", "user")
+        with tempfile.TemporaryDirectory() as data_home:
+            config = core.AliasConfig(data_home)
+            exporter = FlatpakCommandExporter(config)
+            with (
+                patch.object(core, "_get_installed_refs", return_value=[installed]),
+                patch.object(
+                    gui_data, "_get_installed_refs",
+                    side_effect=lambda *, scope, include_system: (
+                        [] if scope == "system" else [installed]
+                    ),
+                ),
+                patch.object(core, "_read_manifest_or_empty", return_value={}),
+                patch.object(core, "load_metainfo", return_value=None),
+                patch.object(gui_data, "load_metainfo", return_value=None),
+                patch.object(api_exporter, "export_commands"),
+                patch.object(api_exporter, "remove_launcher"),
+            ):
+                apps = get_apps_by_scope()
+
+                def group():
+                    aliases = exporter.get_exported_aliases(
+                        include_system=False, current_only=True
+                    )
+                    return _group_app_aliases({"user": aliases}, apps)["org.example.Empty"]
+
+                self.assertEqual(group().records, [])
+                exporter.add_custom_alias("org.example.Empty", "tool", "/app/bin/tool")
+                self.assertEqual([row[1].alias for row in group().records], ["tool"])
+                exporter.remove_custom_alias("org.example.Empty", "tool")
+                self.assertEqual(group().records, [])
+                self.assertIn("user", group().scopes)
 
     def test_current_only_aliases_use_preferred_installation_and_current_ref(self):
         class Ref:

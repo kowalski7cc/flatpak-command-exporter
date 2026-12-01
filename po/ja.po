@@ -37,8 +37,23 @@ msgstr "ユーザーアプリ"
 msgid "System apps"
 msgstr "システムアプリ"
 
-msgid "Filter by Flatpak installation"
-msgstr "Flatpakのインストール先で絞り込む"
+msgid "Filter apps"
+msgstr "アプリを絞り込む"
+
+msgid "Apps with commands"
+msgstr "コマンドがあるアプリ"
+
+msgid "All installed apps"
+msgstr "インストール済みのすべてのアプリ"
+
+msgid "No apps found"
+msgstr "アプリが見つかりません"
+
+msgid "Could not save app filter"
+msgstr "アプリのフィルターを保存できませんでした"
+
+msgid "Could not load app filter"
+msgstr "アプリのフィルターを読み込めませんでした"
 
 #, python-format
 msgid "Show commands for %(app)s"

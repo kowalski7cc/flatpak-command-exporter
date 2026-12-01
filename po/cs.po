@@ -37,8 +37,23 @@ msgstr "Uživatelské aplikace"
 msgid "System apps"
 msgstr "Systémové aplikace"
 
-msgid "Filter by Flatpak installation"
-msgstr "Filtrovat podle instalace Flatpaku"
+msgid "Filter apps"
+msgstr "Filtrovat aplikace"
+
+msgid "Apps with commands"
+msgstr "Aplikace s příkazy"
+
+msgid "All installed apps"
+msgstr "Všechny nainstalované aplikace"
+
+msgid "No apps found"
+msgstr "Nebyly nalezeny žádné aplikace"
+
+msgid "Could not save app filter"
+msgstr "Filtr aplikací se nepodařilo uložit"
+
+msgid "Could not load app filter"
+msgstr "Filtr aplikací se nepodařilo načíst"
 
 #, python-format
 msgid "Show commands for %(app)s"

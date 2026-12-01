@@ -329,6 +329,11 @@ commands for that app together by writing per-alias settings. It does not
 change the app-level override. The Settings factory reset restores the default
 export policy and clears app-level and per-alias enable/disable settings;
 custom alias definitions are preserved.
+The installation filter and the independent app visibility filter compose with
+search. The latter defaults to apps with discovered commands and can include
+command-less apps for creating custom commands. Its per-user selection is
+stored in `${XDG_CONFIG_HOME:-$HOME/.config}/flatpak-command-exporter/flatlink.json`
+and is not changed by the Settings factory reset.
 
 ### Configuration location
 
