@@ -1,6 +1,8 @@
 import contextlib
 import io
+import os
 import sys
+import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -143,6 +145,28 @@ class ListAllCommandsTests(unittest.TestCase):
         self.assertEqual(
             [(group.app_id, group.branch) for group in groups],
             [("app.test", "beta")],
+        )
+
+    def test_api_lists_custom_alias_for_ref_without_exported_commands(self):
+        ref = self.Ref("app.test", "stable")
+        installed_ref = _InstalledRef(ref, SimpleNamespace(), "/user", "user")
+        with tempfile.TemporaryDirectory() as data_home:
+            with (
+                patch.dict(os.environ, {"XDG_DATA_HOME": data_home}),
+                patch.object(
+                    core, "_get_installed_refs", return_value=[installed_ref]
+                ),
+                patch.object(core, "load_metainfo", return_value=None),
+                patch.object(core, "_read_manifest_or_empty", return_value={}),
+            ):
+                config = core.AliasConfig()
+                config.set_custom_alias("app.test", "custom", "custom-command")
+
+                groups = core.get_command_groups("app.test", include_system=False)
+
+        self.assertEqual(
+            groups[0].commands,
+            {"custom": "custom-command"},
         )
 
     def test_ref_enumeration_prefers_user_installation_for_duplicate_refs(self):

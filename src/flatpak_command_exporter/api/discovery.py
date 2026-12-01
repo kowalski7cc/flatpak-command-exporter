@@ -129,6 +129,10 @@ def get_command_groups(
         include_system,
         first_only,
     )
+    config = AliasConfig(scope=scope_name)
+    system_config = config
+    if scope_name != "system" and include_system:
+        system_config = AliasConfig(scope="system")
     groups = []
     for installed_ref in _get_installed_refs(
         scope=scope_name,
@@ -157,9 +161,21 @@ def get_command_groups(
             ref_arch,
             ref_branch,
         )
-        if manifest is None:
+        installation_config = (
+            config if installed_ref.scope == "user" else system_config
+        )
+        custom_aliases = installation_config.custom_aliases(ref_app_id)
+        user_custom_aliases = (
+            config.custom_aliases(ref_app_id)
+            if installed_ref.scope == "system" and scope_name != "system"
+            else {}
+        )
+        custom_aliases = {**custom_aliases, **user_custom_aliases}
+        if manifest is None and not custom_aliases:
             continue
 
+        commands = manifest_exported_commands(ref_app_id, manifest or {})
+        commands = {**commands, **custom_aliases}
         groups.append(
             CommandGroup(
                 app_id=ref_app_id,
@@ -167,7 +183,7 @@ def get_command_groups(
                 arch=ref_arch,
                 branch=ref_branch,
                 installation_path=installed_ref.installation_path,
-                commands=manifest_exported_commands(ref_app_id, manifest),
+                commands=commands,
             )
         )
         if first_only:
