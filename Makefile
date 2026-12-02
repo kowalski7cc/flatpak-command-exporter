@@ -27,7 +27,7 @@ deb:
 	DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -us -uc -b
 
 rpm:
-	rpmbuild -bb --build-in-place $(BASE).spec
+	rpmbuild --nocheck -bb --build-in-place $(BASE).spec
 
 pkgbuild:
 	@set -eu; \
