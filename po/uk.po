@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "Для роботи графічного інтерфейсу потрібні встановлені PyGObject, GTK 4 і libadwaita з даними інтроспекції."
+
+msgid "Exported Commands"
+msgstr "Експортовані команди"
+
+msgid "Export"
+msgstr "Експортувати"
+
+msgid "Export all user commands"
+msgstr "Експортувати всі команди користувача"
+
+msgid "Main Menu"
+msgstr "Головне меню"
+
+msgid "Search apps and commands"
+msgstr "Пошук програм і команд"
+
+msgid "All apps"
+msgstr "Усі програми"
+
+msgid "User apps"
+msgstr "Програми користувача"
+
+msgid "System apps"
+msgstr "Системні програми"
+
+msgid "Filter apps"
+msgstr "Фільтрувати програми"
+
+msgid "Apps with commands"
+msgstr "Програми з командами"
+
+msgid "All installed apps"
+msgstr "Усі встановлені програми"
+
+msgid "No apps found"
+msgstr "Програм не знайдено"
+
+msgid "Could not save app filter"
+msgstr "Не вдалося зберегти фільтр програм"
+
+msgid "Could not load app filter"
+msgstr "Не вдалося завантажити фільтр програм"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "Показати команди для %(app)s"
+
+msgid "User"
+msgstr "Користувач"
+
+msgid "System"
+msgstr "Система"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - встановлення %(scope)s"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Увімкнути або вимкнути кожну експортовану команду в цій програмі"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "Експортувати команди для %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "Експортувати %(alias)s з %(app)s"
+
+msgid "No exported aliases"
+msgstr "Немає експортованих псевдонімів"
+
+msgid "No aliases found"
+msgstr "Псевдонімів не знайдено"
+
+msgid "No user aliases"
+msgstr "Немає псевдонімів користувача"
+
+msgid "No system aliases"
+msgstr "Немає системних псевдонімів"
+
+msgid "Could not refresh user settings"
+msgstr "Не вдалося оновити параметри користувача"
+
+msgid "Could not save alias setting"
+msgstr "Не вдалося зберегти параметр псевдоніма"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Параметр псевдоніма збережено, але експортувати не вдалося"
+
+msgid "Could not save app command settings"
+msgstr "Не вдалося зберегти параметри команд програми"
+
+msgid "App command settings saved, but export failed"
+msgstr "Параметри команд програми збережено, але експортувати не вдалося"
+
+msgid "Could not open settings"
+msgstr "Не вдалося відкрити параметри"
+
+msgid "Could not export user commands"
+msgstr "Не вдалося експортувати команди користувача"
+
+msgid "Add custom command"
+msgstr "Додати власну команду"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "Додати власну команду для %(app)s"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Введіть команду та псевдонім, під яким її слід експортувати."
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "e.g. /app/bin/tool"
+msgstr "напр., /app/bin/tool"
+
+msgid "External alias"
+msgstr "Зовнішній псевдонім"
+
+msgid "e.g. tool"
+msgstr "напр., tool"
+
+msgid "Could not add custom command"
+msgstr "Не вдалося додати власну команду"
+
+msgid "Custom command saved, but export failed"
+msgstr "Власну команду збережено, але експортувати не вдалося"
+
+msgid "Remove custom alias"
+msgstr "Видалити власний псевдонім"
+
+msgid "Remove custom alias?"
+msgstr "Видалити власний псевдонім?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Це назавжди видалить власний псевдонім %(alias)s."
+
+msgid "Remove"
+msgstr "Видалити"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Не вдалося підтвердити видалення власного псевдоніма"
+
+msgid "Could not remove custom alias"
+msgstr "Не вдалося видалити власний псевдонім"
+
+msgid "User commands exported"
+msgstr "Команди користувача експортовано"
+
+msgid "Automatic export refresh"
+msgstr "Автоматичне оновлення експорту"
+
+msgid "Enable automatic export refresh"
+msgstr "Увімкнути автоматичне оновлення експорту"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Запускати службу користувача при зміні програм Flatpak."
+
+msgid "Could not check user service status"
+msgstr "Не вдалося перевірити стан служби користувача"
+
+msgid "Could not update user service"
+msgstr "Не вдалося оновити службу користувача"
+
+msgid "Settings"
+msgstr "Параметри"
+
+msgid "Default export"
+msgstr "Експорт за замовчуванням"
+
+msgid "Export new commands by default"
+msgstr "Експортувати нові команди за замовчуванням"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Застосовується до команд користувача, включно з командами системних програм."
+
+msgid "Reset to factory defaults"
+msgstr "Скинути до заводських значень"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Відновити політику експорту за замовчуванням і очистити перевизначення програм."
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Enabled app overrides"
+msgstr "Увімкнені перевизначення програм"
+
+msgid "Disabled app overrides"
+msgstr "Вимкнені перевизначення програм"
+
+msgid "Remove app override"
+msgstr "Видалити перевизначення програми"
+
+msgid "Could not save app override"
+msgstr "Не вдалося зберегти перевизначення програми"
+
+msgid "App override saved, but export failed"
+msgstr "Перевизначення програми збережено, але експортувати не вдалося"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "Перевизначення програми збережено, але не вдалося оновити параметри"
+
+msgid "Could not load installed app refs"
+msgstr "Не вдалося завантажити посилання встановлених програм"
+
+msgid "Could not add app override"
+msgstr "Не вдалося додати перевизначення програми"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Не знайдено встановлених програм Flatpak з експортованими командами"
+
+msgid "Select an installed app"
+msgstr "Виберіть встановлену програму"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Selected"
+msgstr "Вибрано"
+
+msgid "Choose an app"
+msgstr "Виберіть програму"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Застосувати це перевизначення для всіх посилань встановленої програми."
+
+msgid "Add app override"
+msgstr "Додати перевизначення програми"
+
+msgid "Could not save default export setting"
+msgstr "Не вдалося зберегти параметр експорту за замовчуванням"
+
+msgid "Default setting saved, but export failed"
+msgstr "Параметр за замовчуванням збережено, але експортувати не вдалося"
+
+msgid "Could not reset settings"
+msgstr "Не вдалося скинути параметри"
+
+msgid "Settings reset, but export failed"
+msgstr "Параметри скинуто, але експортувати не вдалося"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Параметри скинуто, але не вдалося оновити перевизначення"
+
+msgid "Reset settings?"
+msgstr "Скинути параметри?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Це відновить політику експорту за замовчуванням і очистить перевизначення програм. Налаштування окремих псевдонімів і власні псевдоніми не зміняться."
+
+msgid "Could not confirm settings reset"
+msgstr "Не вдалося підтвердити скидання параметрів"
+
+msgid "Could not load app overrides"
+msgstr "Не вдалося завантажити перевизначення програм"
+
+msgid "About"
+msgstr "Про програму"

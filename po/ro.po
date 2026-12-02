@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "Interfața grafică necesită instalarea PyGObject, GTK 4 și libadwaita cu date de introspecție."
+
+msgid "Exported Commands"
+msgstr "Comenzi exportate"
+
+msgid "Export"
+msgstr "Exportă"
+
+msgid "Export all user commands"
+msgstr "Exportă toate comenzile utilizatorului"
+
+msgid "Main Menu"
+msgstr "Meniu principal"
+
+msgid "Search apps and commands"
+msgstr "Caută aplicații și comenzi"
+
+msgid "All apps"
+msgstr "Toate aplicațiile"
+
+msgid "User apps"
+msgstr "Aplicații utilizator"
+
+msgid "System apps"
+msgstr "Aplicații de sistem"
+
+msgid "Filter apps"
+msgstr "Filtrează aplicațiile"
+
+msgid "Apps with commands"
+msgstr "Aplicații cu comenzi"
+
+msgid "All installed apps"
+msgstr "Toate aplicațiile instalate"
+
+msgid "No apps found"
+msgstr "Nu s-a găsit nicio aplicație"
+
+msgid "Could not save app filter"
+msgstr "Nu s-a putut salva filtrul aplicațiilor"
+
+msgid "Could not load app filter"
+msgstr "Nu s-a putut încărca filtrul aplicațiilor"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "Afișează comenzile pentru %(app)s"
+
+msgid "User"
+msgstr "Utilizator"
+
+msgid "System"
+msgstr "Sistem"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - instalare %(scope)s"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Activează sau dezactivează fiecare comandă exportată din această aplicație"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "Exportă comenzile pentru %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "Exportă %(alias)s din %(app)s"
+
+msgid "No exported aliases"
+msgstr "Niciun alias exportat"
+
+msgid "No aliases found"
+msgstr "Niciun alias găsit"
+
+msgid "No user aliases"
+msgstr "Niciun alias de utilizator"
+
+msgid "No system aliases"
+msgstr "Niciun alias de sistem"
+
+msgid "Could not refresh user settings"
+msgstr "Nu s-au putut reîmprospăta setările utilizatorului"
+
+msgid "Could not save alias setting"
+msgstr "Nu s-a putut salva setarea aliasului"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Setarea aliasului a fost salvată, dar exportul a eșuat"
+
+msgid "Could not save app command settings"
+msgstr "Nu s-au putut salva setările comenzilor aplicației"
+
+msgid "App command settings saved, but export failed"
+msgstr "Setările comenzilor aplicației au fost salvate, dar exportul a eșuat"
+
+msgid "Could not open settings"
+msgstr "Nu s-au putut deschide setările"
+
+msgid "Could not export user commands"
+msgstr "Nu s-au putut exporta comenzile utilizatorului"
+
+msgid "Add custom command"
+msgstr "Adaugă comandă personalizată"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "Adaugă comandă personalizată pentru %(app)s"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Introduceți o comandă și aliasul sub care să fie exportată."
+
+msgid "Command"
+msgstr "Comandă"
+
+msgid "e.g. /app/bin/tool"
+msgstr "de ex. /app/bin/tool"
+
+msgid "External alias"
+msgstr "Alias extern"
+
+msgid "e.g. tool"
+msgstr "de ex. tool"
+
+msgid "Could not add custom command"
+msgstr "Nu s-a putut adăuga comanda personalizată"
+
+msgid "Custom command saved, but export failed"
+msgstr "Comanda personalizată a fost salvată, dar exportul a eșuat"
+
+msgid "Remove custom alias"
+msgstr "Elimină aliasul personalizat"
+
+msgid "Remove custom alias?"
+msgstr "Eliminați aliasul personalizat?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Aceasta elimină definitiv aliasul personalizat %(alias)s."
+
+msgid "Remove"
+msgstr "Elimină"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Nu s-a putut confirma eliminarea aliasului personalizat"
+
+msgid "Could not remove custom alias"
+msgstr "Nu s-a putut elimina aliasul personalizat"
+
+msgid "User commands exported"
+msgstr "Comenzile utilizatorului au fost exportate"
+
+msgid "Automatic export refresh"
+msgstr "Reîmprospătare automată a exportului"
+
+msgid "Enable automatic export refresh"
+msgstr "Activează reîmprospătarea automată a exportului"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Rulează serviciul utilizatorului când se modifică aplicațiile Flatpak."
+
+msgid "Could not check user service status"
+msgstr "Nu s-a putut verifica starea serviciului utilizatorului"
+
+msgid "Could not update user service"
+msgstr "Nu s-a putut actualiza serviciul utilizatorului"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Default export"
+msgstr "Export implicit"
+
+msgid "Export new commands by default"
+msgstr "Exportă comenzile noi în mod implicit"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Se aplică comenzilor utilizatorului, inclusiv comenzilor din aplicațiile de sistem."
+
+msgid "Reset to factory defaults"
+msgstr "Resetează la valorile implicite din fabrică"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Restaurează politica implicită de export și șterge suprascrierile aplicațiilor."
+
+msgid "Reset"
+msgstr "Resetează"
+
+msgid "Enabled app overrides"
+msgstr "Suprascrieri activate pentru aplicații"
+
+msgid "Disabled app overrides"
+msgstr "Suprascrieri dezactivate pentru aplicații"
+
+msgid "Remove app override"
+msgstr "Elimină suprascrierea aplicației"
+
+msgid "Could not save app override"
+msgstr "Nu s-a putut salva suprascrierea aplicației"
+
+msgid "App override saved, but export failed"
+msgstr "Suprascrierea aplicației a fost salvată, dar exportul a eșuat"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "Suprascrierea aplicației a fost salvată, dar setările nu au putut fi reîmprospătate"
+
+msgid "Could not load installed app refs"
+msgstr "Nu s-au putut încărca referințele aplicațiilor instalate"
+
+msgid "Could not add app override"
+msgstr "Nu s-a putut adăuga suprascrierea aplicației"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Nu a fost găsită nicio aplicație Flatpak instalată cu comenzi exportate"
+
+msgid "Select an installed app"
+msgstr "Selectați o aplicație instalată"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Selected"
+msgstr "Selectat"
+
+msgid "Choose an app"
+msgstr "Alegeți o aplicație"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Setați această suprascriere pentru toate referințele unei aplicații instalate."
+
+msgid "Add app override"
+msgstr "Adaugă suprascriere pentru aplicație"
+
+msgid "Could not save default export setting"
+msgstr "Nu s-a putut salva setarea implicită de export"
+
+msgid "Default setting saved, but export failed"
+msgstr "Setarea implicită a fost salvată, dar exportul a eșuat"
+
+msgid "Could not reset settings"
+msgstr "Nu s-au putut reseta setările"
+
+msgid "Settings reset, but export failed"
+msgstr "Setările au fost resetate, dar exportul a eșuat"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Setările au fost resetate, dar suprascrierile nu au putut fi reîmprospătate"
+
+msgid "Reset settings?"
+msgstr "Resetați setările?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Aceasta restaurează politica implicită de export și șterge suprascrierile aplicațiilor. Setările specifice aliasurilor și aliasurile personalizate nu sunt modificate."
+
+msgid "Could not confirm settings reset"
+msgstr "Nu s-a putut confirma resetarea setărilor"
+
+msgid "Could not load app overrides"
+msgstr "Nu s-au putut încărca suprascrierile aplicațiilor"
+
+msgid "About"
+msgstr "Despre"

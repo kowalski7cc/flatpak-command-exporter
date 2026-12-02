@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "Det grafiska gränssnittet kräver att PyGObject, GTK 4 och libadwaita med introspektionsdata är installerade."
+
+msgid "Exported Commands"
+msgstr "Exporterade kommandon"
+
+msgid "Export"
+msgstr "Exportera"
+
+msgid "Export all user commands"
+msgstr "Exportera alla användarkommandon"
+
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+msgid "Search apps and commands"
+msgstr "Sök efter appar och kommandon"
+
+msgid "All apps"
+msgstr "Alla appar"
+
+msgid "User apps"
+msgstr "Användarappar"
+
+msgid "System apps"
+msgstr "Systemappar"
+
+msgid "Filter apps"
+msgstr "Filtrera appar"
+
+msgid "Apps with commands"
+msgstr "Appar med kommandon"
+
+msgid "All installed apps"
+msgstr "Alla installerade appar"
+
+msgid "No apps found"
+msgstr "Inga appar hittades"
+
+msgid "Could not save app filter"
+msgstr "Det gick inte att spara appfiltret"
+
+msgid "Could not load app filter"
+msgstr "Det gick inte att läsa in appfiltret"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "Visa kommandon för %(app)s"
+
+msgid "User"
+msgstr "Användare"
+
+msgid "System"
+msgstr "System"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s-installation"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Aktivera eller inaktivera varje exporterat kommando i den här appen"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "Exportera kommandon för %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "Exportera %(alias)s från %(app)s"
+
+msgid "No exported aliases"
+msgstr "Inga exporterade alias"
+
+msgid "No aliases found"
+msgstr "Inga alias hittades"
+
+msgid "No user aliases"
+msgstr "Inga användaralias"
+
+msgid "No system aliases"
+msgstr "Inga systemalias"
+
+msgid "Could not refresh user settings"
+msgstr "Det gick inte att uppdatera användarinställningarna"
+
+msgid "Could not save alias setting"
+msgstr "Det gick inte att spara aliasinställningen"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Aliasinställningen sparades, men exporten misslyckades"
+
+msgid "Could not save app command settings"
+msgstr "Det gick inte att spara appens kommandoinställningar"
+
+msgid "App command settings saved, but export failed"
+msgstr "Appens kommandoinställningar sparades, men exporten misslyckades"
+
+msgid "Could not open settings"
+msgstr "Det gick inte att öppna inställningarna"
+
+msgid "Could not export user commands"
+msgstr "Det gick inte att exportera användarkommandon"
+
+msgid "Add custom command"
+msgstr "Lägg till anpassat kommando"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "Lägg till anpassat kommando för %(app)s"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Ange ett kommando och det alias som det ska exporteras som."
+
+msgid "Command"
+msgstr "Kommando"
+
+msgid "e.g. /app/bin/tool"
+msgstr "t.ex. /app/bin/tool"
+
+msgid "External alias"
+msgstr "Externt alias"
+
+msgid "e.g. tool"
+msgstr "t.ex. tool"
+
+msgid "Could not add custom command"
+msgstr "Det gick inte att lägga till det anpassade kommandot"
+
+msgid "Custom command saved, but export failed"
+msgstr "Det anpassade kommandot sparades, men exporten misslyckades"
+
+msgid "Remove custom alias"
+msgstr "Ta bort anpassat alias"
+
+msgid "Remove custom alias?"
+msgstr "Ta bort anpassat alias?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Detta tar permanent bort det anpassade aliaset %(alias)s."
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Det gick inte att bekräfta borttagningen av det anpassade aliaset"
+
+msgid "Could not remove custom alias"
+msgstr "Det gick inte att ta bort det anpassade aliaset"
+
+msgid "User commands exported"
+msgstr "Användarkommandon exporterade"
+
+msgid "Automatic export refresh"
+msgstr "Automatisk uppdatering av export"
+
+msgid "Enable automatic export refresh"
+msgstr "Aktivera automatisk uppdatering av export"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Kör användartjänsten när Flatpak-appar ändras."
+
+msgid "Could not check user service status"
+msgstr "Det gick inte att kontrollera användartjänstens status"
+
+msgid "Could not update user service"
+msgstr "Det gick inte att uppdatera användartjänsten"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Default export"
+msgstr "Standardexport"
+
+msgid "Export new commands by default"
+msgstr "Exportera nya kommandon som standard"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Gäller användarkommandon, inklusive kommandon från systemappar."
+
+msgid "Reset to factory defaults"
+msgstr "Återställ till fabriksstandard"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Återställ standardpolicyn för export och rensa appåsidosättningar."
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Enabled app overrides"
+msgstr "Aktiverade appåsidosättningar"
+
+msgid "Disabled app overrides"
+msgstr "Inaktiverade appåsidosättningar"
+
+msgid "Remove app override"
+msgstr "Ta bort appåsidosättning"
+
+msgid "Could not save app override"
+msgstr "Det gick inte att spara appåsidosättningen"
+
+msgid "App override saved, but export failed"
+msgstr "Appåsidosättningen sparades, men exporten misslyckades"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "Appåsidosättningen sparades, men inställningarna kunde inte uppdateras"
+
+msgid "Could not load installed app refs"
+msgstr "Det gick inte att läsa in referenser för installerade appar"
+
+msgid "Could not add app override"
+msgstr "Det gick inte att lägga till appåsidosättning"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Inga installerade Flatpak-appar med exporterade kommandon hittades"
+
+msgid "Select an installed app"
+msgstr "Välj en installerad app"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Selected"
+msgstr "Vald"
+
+msgid "Choose an app"
+msgstr "Välj en app"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Ange den här åsidosättningen för alla referenser till en installerad app."
+
+msgid "Add app override"
+msgstr "Lägg till appåsidosättning"
+
+msgid "Could not save default export setting"
+msgstr "Det gick inte att spara standardinställningen för export"
+
+msgid "Default setting saved, but export failed"
+msgstr "Standardinställningen sparades, men exporten misslyckades"
+
+msgid "Could not reset settings"
+msgstr "Det gick inte att återställa inställningarna"
+
+msgid "Settings reset, but export failed"
+msgstr "Inställningarna återställdes, men exporten misslyckades"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Inställningarna återställdes, men åsidosättningarna kunde inte uppdateras"
+
+msgid "Reset settings?"
+msgstr "Återställ inställningar?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Detta återställer standardpolicyn för export och rensar appåsidosättningar. Aliasspecifika inställningar och anpassade alias ändras inte."
+
+msgid "Could not confirm settings reset"
+msgstr "Det gick inte att bekräfta återställningen av inställningarna"
+
+msgid "Could not load app overrides"
+msgstr "Det gick inte att läsa in appåsidosättningar"
+
+msgid "About"
+msgstr "Om"

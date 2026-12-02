@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Slovak\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "Grafické rozhranie vyžaduje nainštalované PyGObject, GTK 4 a libadwaita s údajmi introspekcie."
+
+msgid "Exported Commands"
+msgstr "Exportované príkazy"
+
+msgid "Export"
+msgstr "Exportovať"
+
+msgid "Export all user commands"
+msgstr "Exportovať všetky používateľské príkazy"
+
+msgid "Main Menu"
+msgstr "Hlavná ponuka"
+
+msgid "Search apps and commands"
+msgstr "Hľadať aplikácie a príkazy"
+
+msgid "All apps"
+msgstr "Všetky aplikácie"
+
+msgid "User apps"
+msgstr "Používateľské aplikácie"
+
+msgid "System apps"
+msgstr "Systémové aplikácie"
+
+msgid "Filter apps"
+msgstr "Filtrovať aplikácie"
+
+msgid "Apps with commands"
+msgstr "Aplikácie s príkazmi"
+
+msgid "All installed apps"
+msgstr "Všetky nainštalované aplikácie"
+
+msgid "No apps found"
+msgstr "Nenašli sa žiadne aplikácie"
+
+msgid "Could not save app filter"
+msgstr "Nepodarilo sa uložiť filter aplikácií"
+
+msgid "Could not load app filter"
+msgstr "Nepodarilo sa načítať filter aplikácií"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "Zobraziť príkazy pre %(app)s"
+
+msgid "User"
+msgstr "Používateľ"
+
+msgid "System"
+msgstr "Systém"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - inštalácia %(scope)s"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Povoliť alebo zakázať každý exportovaný príkaz v tejto aplikácii"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "Exportovať príkazy pre %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "Exportovať %(alias)s z %(app)s"
+
+msgid "No exported aliases"
+msgstr "Žiadne exportované aliasy"
+
+msgid "No aliases found"
+msgstr "Nenašli sa žiadne aliasy"
+
+msgid "No user aliases"
+msgstr "Žiadne používateľské aliasy"
+
+msgid "No system aliases"
+msgstr "Žiadne systémové aliasy"
+
+msgid "Could not refresh user settings"
+msgstr "Nepodarilo sa obnoviť používateľské nastavenia"
+
+msgid "Could not save alias setting"
+msgstr "Nepodarilo sa uložiť nastavenie aliasu"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Nastavenie aliasu bolo uložené, ale export zlyhal"
+
+msgid "Could not save app command settings"
+msgstr "Nepodarilo sa uložiť nastavenia príkazov aplikácie"
+
+msgid "App command settings saved, but export failed"
+msgstr "Nastavenia príkazov aplikácie boli uložené, ale export zlyhal"
+
+msgid "Could not open settings"
+msgstr "Nepodarilo sa otvoriť nastavenia"
+
+msgid "Could not export user commands"
+msgstr "Nepodarilo sa exportovať používateľské príkazy"
+
+msgid "Add custom command"
+msgstr "Pridať vlastný príkaz"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "Pridať vlastný príkaz pre %(app)s"
+
+msgid "Add"
+msgstr "Pridať"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Zadajte príkaz a alias, pod ktorým sa má exportovať."
+
+msgid "Command"
+msgstr "Príkaz"
+
+msgid "e.g. /app/bin/tool"
+msgstr "napr. /app/bin/tool"
+
+msgid "External alias"
+msgstr "Externý alias"
+
+msgid "e.g. tool"
+msgstr "napr. tool"
+
+msgid "Could not add custom command"
+msgstr "Nepodarilo sa pridať vlastný príkaz"
+
+msgid "Custom command saved, but export failed"
+msgstr "Vlastný príkaz bol uložený, ale export zlyhal"
+
+msgid "Remove custom alias"
+msgstr "Odstrániť vlastný alias"
+
+msgid "Remove custom alias?"
+msgstr "Odstrániť vlastný alias?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Týmto sa natrvalo odstráni vlastný alias %(alias)s."
+
+msgid "Remove"
+msgstr "Odstrániť"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Nepodarilo sa potvrdiť odstránenie vlastného aliasu"
+
+msgid "Could not remove custom alias"
+msgstr "Nepodarilo sa odstrániť vlastný alias"
+
+msgid "User commands exported"
+msgstr "Používateľské príkazy boli exportované"
+
+msgid "Automatic export refresh"
+msgstr "Automatické obnovovanie exportu"
+
+msgid "Enable automatic export refresh"
+msgstr "Povoliť automatické obnovovanie exportu"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Spustiť používateľskú službu pri zmene aplikácií Flatpak."
+
+msgid "Could not check user service status"
+msgstr "Nepodarilo sa skontrolovať stav používateľskej služby"
+
+msgid "Could not update user service"
+msgstr "Nepodarilo sa aktualizovať používateľskú službu"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Default export"
+msgstr "Predvolený export"
+
+msgid "Export new commands by default"
+msgstr "Predvolene exportovať nové príkazy"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Vzťahuje sa na používateľské príkazy vrátane príkazov zo systémových aplikácií."
+
+msgid "Reset to factory defaults"
+msgstr "Obnoviť výrobné nastavenia"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Obnoviť predvolenú politiku exportu a vymazať prepísania aplikácií."
+
+msgid "Reset"
+msgstr "Obnoviť"
+
+msgid "Enabled app overrides"
+msgstr "Povolené prepísania aplikácií"
+
+msgid "Disabled app overrides"
+msgstr "Zakázané prepísania aplikácií"
+
+msgid "Remove app override"
+msgstr "Odstrániť prepísanie aplikácie"
+
+msgid "Could not save app override"
+msgstr "Nepodarilo sa uložiť prepísanie aplikácie"
+
+msgid "App override saved, but export failed"
+msgstr "Prepísanie aplikácie bolo uložené, ale export zlyhal"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "Prepísanie aplikácie bolo uložené, ale nepodarilo sa obnoviť nastavenia"
+
+msgid "Could not load installed app refs"
+msgstr "Nepodarilo sa načítať referencie nainštalovaných aplikácií"
+
+msgid "Could not add app override"
+msgstr "Nepodarilo sa pridať prepísanie aplikácie"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Nenašli sa žiadne nainštalované aplikácie Flatpak s exportovanými príkazmi"
+
+msgid "Select an installed app"
+msgstr "Vyberte nainštalovanú aplikáciu"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Selected"
+msgstr "Vybraté"
+
+msgid "Choose an app"
+msgstr "Vybrať aplikáciu"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Nastaviť toto prepísanie pre všetky referencie nainštalovanej aplikácie."
+
+msgid "Add app override"
+msgstr "Pridať prepísanie aplikácie"
+
+msgid "Could not save default export setting"
+msgstr "Nepodarilo sa uložiť predvolené nastavenie exportu"
+
+msgid "Default setting saved, but export failed"
+msgstr "Predvolené nastavenie bolo uložené, ale export zlyhal"
+
+msgid "Could not reset settings"
+msgstr "Nepodarilo sa obnoviť nastavenia"
+
+msgid "Settings reset, but export failed"
+msgstr "Nastavenia boli obnovené, ale export zlyhal"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Nastavenia boli obnovené, ale nepodarilo sa obnoviť prepísania"
+
+msgid "Reset settings?"
+msgstr "Obnoviť nastavenia?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Týmto sa obnoví predvolená politika exportu a vymažú sa prepísania aplikácií. Nastavenia špecifické pre aliasy a vlastné aliasy sa nezmenia."
+
+msgid "Could not confirm settings reset"
+msgstr "Nepodarilo sa potvrdiť obnovenie nastavení"
+
+msgid "Could not load app overrides"
+msgstr "Nepodarilo sa načítať prepísania aplikácií"
+
+msgid "About"
+msgstr "O aplikácii"

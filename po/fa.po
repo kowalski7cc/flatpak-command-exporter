@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "رابط گرافیکی نیاز به نصب PyGObject و GTK 4 و libadwaita همراه با داده‌های درون‌نگری (introspection) دارد."
+
+msgid "Exported Commands"
+msgstr "دستورهای صادرشده"
+
+msgid "Export"
+msgstr "صدور"
+
+msgid "Export all user commands"
+msgstr "صدور همه دستورهای کاربر"
+
+msgid "Main Menu"
+msgstr "منوی اصلی"
+
+msgid "Search apps and commands"
+msgstr "جستجوی برنامه‌ها و دستورها"
+
+msgid "All apps"
+msgstr "همه برنامه‌ها"
+
+msgid "User apps"
+msgstr "برنامه‌های کاربر"
+
+msgid "System apps"
+msgstr "برنامه‌های سیستم"
+
+msgid "Filter apps"
+msgstr "فیلتر کردن برنامه‌ها"
+
+msgid "Apps with commands"
+msgstr "برنامه‌های دارای دستور"
+
+msgid "All installed apps"
+msgstr "همه برنامه‌های نصب‌شده"
+
+msgid "No apps found"
+msgstr "هیچ برنامه‌ای یافت نشد"
+
+msgid "Could not save app filter"
+msgstr "ذخیره فیلتر برنامه ممکن نبود"
+
+msgid "Could not load app filter"
+msgstr "بارگذاری فیلتر برنامه ممکن نبود"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "نمایش دستورها برای %(app)s"
+
+msgid "User"
+msgstr "کاربر"
+
+msgid "System"
+msgstr "سیستم"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - نصب %(scope)s"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "فعال یا غیرفعال کردن همه دستورهای صادرشده در این برنامه"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "صدور دستورها برای %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "صدور %(alias)s از %(app)s"
+
+msgid "No exported aliases"
+msgstr "هیچ نام مستعار صادرشده‌ای وجود ندارد"
+
+msgid "No aliases found"
+msgstr "هیچ نام مستعاری یافت نشد"
+
+msgid "No user aliases"
+msgstr "هیچ نام مستعار کاربری وجود ندارد"
+
+msgid "No system aliases"
+msgstr "هیچ نام مستعار سیستمی وجود ندارد"
+
+msgid "Could not refresh user settings"
+msgstr "بازآوری تنظیمات کاربر ممکن نبود"
+
+msgid "Could not save alias setting"
+msgstr "ذخیره تنظیم نام مستعار ممکن نبود"
+
+msgid "Alias setting saved, but export failed"
+msgstr "تنظیم نام مستعار ذخیره شد، اما صدور ناموفق بود"
+
+msgid "Could not save app command settings"
+msgstr "ذخیره تنظیمات دستور برنامه ممکن نبود"
+
+msgid "App command settings saved, but export failed"
+msgstr "تنظیمات دستور برنامه ذخیره شد، اما صدور ناموفق بود"
+
+msgid "Could not open settings"
+msgstr "باز کردن تنظیمات ممکن نبود"
+
+msgid "Could not export user commands"
+msgstr "صدور دستورهای کاربر ممکن نبود"
+
+msgid "Add custom command"
+msgstr "افزودن دستور سفارشی"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "افزودن دستور سفارشی برای %(app)s"
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "یک دستور و نام مستعار برای صدور آن وارد کنید."
+
+msgid "Command"
+msgstr "دستور"
+
+msgid "e.g. /app/bin/tool"
+msgstr "مثلاً /app/bin/tool"
+
+msgid "External alias"
+msgstr "نام مستعار بیرونی"
+
+msgid "e.g. tool"
+msgstr "مثلاً tool"
+
+msgid "Could not add custom command"
+msgstr "افزودن دستور سفارشی ممکن نبود"
+
+msgid "Custom command saved, but export failed"
+msgstr "دستور سفارشی ذخیره شد، اما صدور ناموفق بود"
+
+msgid "Remove custom alias"
+msgstr "حذف نام مستعار سفارشی"
+
+msgid "Remove custom alias?"
+msgstr "نام مستعار سفارشی حذف شود؟"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "این کار نام مستعار سفارشی %(alias)s را برای همیشه حذف می‌کند."
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Could not confirm custom alias removal"
+msgstr "تأیید حذف نام مستعار سفارشی ممکن نبود"
+
+msgid "Could not remove custom alias"
+msgstr "حذف نام مستعار سفارشی ممکن نبود"
+
+msgid "User commands exported"
+msgstr "دستورهای کاربر صادر شدند"
+
+msgid "Automatic export refresh"
+msgstr "بازآوری خودکار صدور"
+
+msgid "Enable automatic export refresh"
+msgstr "فعال کردن بازآوری خودکار صدور"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "هنگام تغییر برنامه‌های Flatpak، سرویس کاربر را اجرا کنید."
+
+msgid "Could not check user service status"
+msgstr "بررسی وضعیت سرویس کاربر ممکن نبود"
+
+msgid "Could not update user service"
+msgstr "به‌روزرسانی سرویس کاربر ممکن نبود"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Default export"
+msgstr "صدور پیش‌فرض"
+
+msgid "Export new commands by default"
+msgstr "صدور دستورهای جدید به‌صورت پیش‌فرض"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "برای دستورهای کاربر، از جمله دستورهای برنامه‌های سیستم، اعمال می‌شود."
+
+msgid "Reset to factory defaults"
+msgstr "بازنشانی به تنظیمات کارخانه"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "بازگرداندن سیاست صدور پیش‌فرض و پاک کردن بازنویسی‌های برنامه."
+
+msgid "Reset"
+msgstr "بازنشانی"
+
+msgid "Enabled app overrides"
+msgstr "بازنویسی‌های فعال برنامه"
+
+msgid "Disabled app overrides"
+msgstr "بازنویسی‌های غیرفعال برنامه"
+
+msgid "Remove app override"
+msgstr "حذف بازنویسی برنامه"
+
+msgid "Could not save app override"
+msgstr "ذخیره بازنویسی برنامه ممکن نبود"
+
+msgid "App override saved, but export failed"
+msgstr "بازنویسی برنامه ذخیره شد، اما صدور ناموفق بود"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "بازنویسی برنامه ذخیره شد، اما بازآوری تنظیمات ممکن نبود"
+
+msgid "Could not load installed app refs"
+msgstr "بارگذاری مراجع برنامه‌های نصب‌شده ممکن نبود"
+
+msgid "Could not add app override"
+msgstr "افزودن بازنویسی برنامه ممکن نبود"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "هیچ برنامه Flatpak نصب‌شده‌ای با دستورهای صادرشده یافت نشد"
+
+msgid "Select an installed app"
+msgstr "یک برنامه نصب‌شده انتخاب کنید"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Selected"
+msgstr "انتخاب‌شده"
+
+msgid "Choose an app"
+msgstr "انتخاب یک برنامه"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "این بازنویسی را برای همه مراجع یک برنامه نصب‌شده تنظیم کنید."
+
+msgid "Add app override"
+msgstr "افزودن بازنویسی برنامه"
+
+msgid "Could not save default export setting"
+msgstr "ذخیره تنظیم صدور پیش‌فرض ممکن نبود"
+
+msgid "Default setting saved, but export failed"
+msgstr "تنظیم پیش‌فرض ذخیره شد، اما صدور ناموفق بود"
+
+msgid "Could not reset settings"
+msgstr "بازنشانی تنظیمات ممکن نبود"
+
+msgid "Settings reset, but export failed"
+msgstr "تنظیمات بازنشانی شد، اما صدور ناموفق بود"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "تنظیمات بازنشانی شد، اما بازآوری بازنویسی‌ها ممکن نبود"
+
+msgid "Reset settings?"
+msgstr "تنظیمات بازنشانی شوند؟"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "این کار سیاست صدور پیش‌فرض را بازمی‌گرداند و بازنویسی‌های برنامه را پاک می‌کند. تنظیمات ویژه نام مستعار و نام‌های مستعار سفارشی تغییر نمی‌کنند."
+
+msgid "Could not confirm settings reset"
+msgstr "تأیید بازنشانی تنظیمات ممکن نبود"
+
+msgid "Could not load app overrides"
+msgstr "بارگذاری بازنویسی‌های برنامه ممکن نبود"
+
+msgid "About"
+msgstr "درباره"

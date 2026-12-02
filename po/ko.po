@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "GUI를 사용하려면 PyGObject, GTK 4 및 introspection 데이터가 설치된 libadwaita가 필요합니다."
+
+msgid "Exported Commands"
+msgstr "내보낸 명령어"
+
+msgid "Export"
+msgstr "내보내기"
+
+msgid "Export all user commands"
+msgstr "모든 사용자 명령어 내보내기"
+
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+msgid "Search apps and commands"
+msgstr "앱 및 명령어 검색"
+
+msgid "All apps"
+msgstr "모든 앱"
+
+msgid "User apps"
+msgstr "사용자 앱"
+
+msgid "System apps"
+msgstr "시스템 앱"
+
+msgid "Filter apps"
+msgstr "앱 필터링"
+
+msgid "Apps with commands"
+msgstr "명령어가 있는 앱"
+
+msgid "All installed apps"
+msgstr "설치된 모든 앱"
+
+msgid "No apps found"
+msgstr "앱을 찾을 수 없음"
+
+msgid "Could not save app filter"
+msgstr "앱 필터를 저장할 수 없음"
+
+msgid "Could not load app filter"
+msgstr "앱 필터를 불러올 수 없음"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "%(app)s의 명령어 표시"
+
+msgid "User"
+msgstr "사용자"
+
+msgid "System"
+msgstr "시스템"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s 설치"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "이 앱의 내보낸 모든 명령어 사용 또는 사용 안 함"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "%(app)s의 명령어 내보내기"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "%(app)s에서 %(alias)s 내보내기"
+
+msgid "No exported aliases"
+msgstr "내보낸 별칭 없음"
+
+msgid "No aliases found"
+msgstr "별칭을 찾을 수 없음"
+
+msgid "No user aliases"
+msgstr "사용자 별칭 없음"
+
+msgid "No system aliases"
+msgstr "시스템 별칭 없음"
+
+msgid "Could not refresh user settings"
+msgstr "사용자 설정을 새로 고칠 수 없음"
+
+msgid "Could not save alias setting"
+msgstr "별칭 설정을 저장할 수 없음"
+
+msgid "Alias setting saved, but export failed"
+msgstr "별칭 설정이 저장되었지만 내보내기에 실패했습니다."
+
+msgid "Could not save app command settings"
+msgstr "앱 명령어 설정을 저장할 수 없음"
+
+msgid "App command settings saved, but export failed"
+msgstr "앱 명령어 설정이 저장되었지만 내보내기에 실패했습니다."
+
+msgid "Could not open settings"
+msgstr "설정을 열 수 없음"
+
+msgid "Could not export user commands"
+msgstr "사용자 명령어를 내보낼 수 없음"
+
+msgid "Add custom command"
+msgstr "사용자 지정 명령어 추가"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "%(app)s에 사용자 지정 명령어 추가"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "명령어와 내보낼 별칭을 입력하세요."
+
+msgid "Command"
+msgstr "명령어"
+
+msgid "e.g. /app/bin/tool"
+msgstr "예: /app/bin/tool"
+
+msgid "External alias"
+msgstr "외부 별칭"
+
+msgid "e.g. tool"
+msgstr "예: tool"
+
+msgid "Could not add custom command"
+msgstr "사용자 지정 명령어를 추가할 수 없음"
+
+msgid "Custom command saved, but export failed"
+msgstr "사용자 지정 명령어가 저장되었지만 내보내기에 실패했습니다."
+
+msgid "Remove custom alias"
+msgstr "사용자 지정 별칭 제거"
+
+msgid "Remove custom alias?"
+msgstr "사용자 지정 별칭을 제거하시겠습니까?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "사용자 지정 별칭 %(alias)s이(가) 영구적으로 제거됩니다."
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Could not confirm custom alias removal"
+msgstr "사용자 지정 별칭 제거를 확인할 수 없음"
+
+msgid "Could not remove custom alias"
+msgstr "사용자 지정 별칭을 제거할 수 없음"
+
+msgid "User commands exported"
+msgstr "사용자 명령어를 내보냈습니다."
+
+msgid "Automatic export refresh"
+msgstr "자동 내보내기 새로 고침"
+
+msgid "Enable automatic export refresh"
+msgstr "자동 내보내기 새로 고침 사용"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Flatpak 앱이 변경될 때 사용자 서비스를 실행합니다."
+
+msgid "Could not check user service status"
+msgstr "사용자 서비스 상태를 확인할 수 없음"
+
+msgid "Could not update user service"
+msgstr "사용자 서비스를 업데이트할 수 없음"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Default export"
+msgstr "기본 내보내기"
+
+msgid "Export new commands by default"
+msgstr "기본적으로 새 명령어 내보내기"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "시스템 앱의 명령어를 포함한 사용자 명령어에 적용됩니다."
+
+msgid "Reset to factory defaults"
+msgstr "공장 초기화"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "기본 내보내기 정책을 복원하고 앱 재정의를 지웁니다."
+
+msgid "Reset"
+msgstr "재설정"
+
+msgid "Enabled app overrides"
+msgstr "사용 중인 앱 재정의"
+
+msgid "Disabled app overrides"
+msgstr "사용 안 함 앱 재정의"
+
+msgid "Remove app override"
+msgstr "앱 재정의 제거"
+
+msgid "Could not save app override"
+msgstr "앱 재정의를 저장할 수 없음"
+
+msgid "App override saved, but export failed"
+msgstr "앱 재정의가 저장되었지만 내보내기에 실패했습니다."
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "앱 재정의가 저장되었지만 설정을 새로 고칠 수 없습니다."
+
+msgid "Could not load installed app refs"
+msgstr "설치된 앱 참조를 불러올 수 없음"
+
+msgid "Could not add app override"
+msgstr "앱 재정의를 추가할 수 없음"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "내보낸 명령어가 있는 설치된 Flatpak 앱을 찾을 수 없습니다."
+
+msgid "Select an installed app"
+msgstr "설치된 앱 선택"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Selected"
+msgstr "선택됨"
+
+msgid "Choose an app"
+msgstr "앱 선택"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "설치된 앱의 모든 참조에 이 재정의를 설정합니다."
+
+msgid "Add app override"
+msgstr "앱 재정의 추가"
+
+msgid "Could not save default export setting"
+msgstr "기본 내보내기 설정을 저장할 수 없음"
+
+msgid "Default setting saved, but export failed"
+msgstr "기본 설정이 저장되었지만 내보내기에 실패했습니다."
+
+msgid "Could not reset settings"
+msgstr "설정을 재설정할 수 없음"
+
+msgid "Settings reset, but export failed"
+msgstr "설정이 재설정되었지만 내보내기에 실패했습니다."
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "설정이 재설정되었지만 재정의를 새로 고칠 수 없습니다."
+
+msgid "Reset settings?"
+msgstr "설정을 재설정하시겠습니까?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "기본 내보내기 정책이 복원되고 앱 재정의가 지워집니다. 별칭별 설정 및 사용자 지정 별칭은 변경되지 않습니다."
+
+msgid "Could not confirm settings reset"
+msgstr "설정 재설정을 확인할 수 없음"
+
+msgid "Could not load app overrides"
+msgstr "앱 재정의를 불러올 수 없음"
+
+msgid "About"
+msgstr "정보"

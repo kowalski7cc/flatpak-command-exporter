@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "Den grafiske brugerflade kræver, at PyGObject, GTK 4 og libadwaita med introspektionsdata er installeret."
+
+msgid "Exported Commands"
+msgstr "Eksporterede kommandoer"
+
+msgid "Export"
+msgstr "Eksporter"
+
+msgid "Export all user commands"
+msgstr "Eksporter alle brugerkommandoer"
+
+msgid "Main Menu"
+msgstr "Hovedmenu"
+
+msgid "Search apps and commands"
+msgstr "Søg i apps og kommandoer"
+
+msgid "All apps"
+msgstr "Alle apps"
+
+msgid "User apps"
+msgstr "Brugerapps"
+
+msgid "System apps"
+msgstr "Systemapps"
+
+msgid "Filter apps"
+msgstr "Filtrer apps"
+
+msgid "Apps with commands"
+msgstr "Apps med kommandoer"
+
+msgid "All installed apps"
+msgstr "Alle installerede apps"
+
+msgid "No apps found"
+msgstr "Ingen apps fundet"
+
+msgid "Could not save app filter"
+msgstr "Kunne ikke gemme appfilter"
+
+msgid "Could not load app filter"
+msgstr "Kunne ikke indlæse appfilter"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "Vis kommandoer for %(app)s"
+
+msgid "User"
+msgstr "Bruger"
+
+msgid "System"
+msgstr "System"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s-installation"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Aktiver eller deaktiver hver enkelt eksporteret kommando i denne app"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "Eksporter kommandoer for %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "Eksporter %(alias)s fra %(app)s"
+
+msgid "No exported aliases"
+msgstr "Ingen eksporterede aliasser"
+
+msgid "No aliases found"
+msgstr "Ingen aliasser fundet"
+
+msgid "No user aliases"
+msgstr "Ingen brugeraliasser"
+
+msgid "No system aliases"
+msgstr "Ingen systemaliasser"
+
+msgid "Could not refresh user settings"
+msgstr "Kunne ikke genopfriske brugerindstillinger"
+
+msgid "Could not save alias setting"
+msgstr "Kunne ikke gemme aliasindstilling"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Aliasindstilling gemt, men eksport mislykkedes"
+
+msgid "Could not save app command settings"
+msgstr "Kunne ikke gemme appkommandoindstillinger"
+
+msgid "App command settings saved, but export failed"
+msgstr "Appkommandoindstillinger gemt, men eksport mislykkedes"
+
+msgid "Could not open settings"
+msgstr "Kunne ikke åbne indstillinger"
+
+msgid "Could not export user commands"
+msgstr "Kunne ikke eksportere brugerkommandoer"
+
+msgid "Add custom command"
+msgstr "Tilføj brugerdefineret kommando"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "Tilføj brugerdefineret kommando for %(app)s"
+
+msgid "Add"
+msgstr "Tilføj"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Indtast en kommando og det alias, den skal eksporteres som."
+
+msgid "Command"
+msgstr "Kommando"
+
+msgid "e.g. /app/bin/tool"
+msgstr "f.eks. /app/bin/tool"
+
+msgid "External alias"
+msgstr "Eksternt alias"
+
+msgid "e.g. tool"
+msgstr "f.eks. tool"
+
+msgid "Could not add custom command"
+msgstr "Kunne ikke tilføje brugerdefineret kommando"
+
+msgid "Custom command saved, but export failed"
+msgstr "Brugerdefineret kommando gemt, men eksport mislykkedes"
+
+msgid "Remove custom alias"
+msgstr "Fjern brugerdefineret alias"
+
+msgid "Remove custom alias?"
+msgstr "Fjern brugerdefineret alias?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Dette fjerner permanent det brugerdefinerede alias %(alias)s."
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Kunne ikke bekræfte fjernelse af brugerdefineret alias"
+
+msgid "Could not remove custom alias"
+msgstr "Kunne ikke fjerne brugerdefineret alias"
+
+msgid "User commands exported"
+msgstr "Brugerkommandoer eksporteret"
+
+msgid "Automatic export refresh"
+msgstr "Automatisk genopfriskning af eksport"
+
+msgid "Enable automatic export refresh"
+msgstr "Aktiver automatisk genopfriskning af eksport"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Kør brugertjenesten, når Flatpak-apps ændres."
+
+msgid "Could not check user service status"
+msgstr "Kunne ikke tjekke brugertjenestens status"
+
+msgid "Could not update user service"
+msgstr "Kunne ikke opdatere brugertjenesten"
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Default export"
+msgstr "Standardeksport"
+
+msgid "Export new commands by default"
+msgstr "Eksporter nye kommandoer som standard"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Gælder for brugerkommandoer, herunder kommandoer fra systemapps."
+
+msgid "Reset to factory defaults"
+msgstr "Nulstil til fabriksindstillinger"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Gendan standardeksportpolitikken og ryd apptilsidesættelser."
+
+msgid "Reset"
+msgstr "Nulstil"
+
+msgid "Enabled app overrides"
+msgstr "Aktiverede apptilsidesættelser"
+
+msgid "Disabled app overrides"
+msgstr "Deaktiverede apptilsidesættelser"
+
+msgid "Remove app override"
+msgstr "Fjern apptilsidesættelse"
+
+msgid "Could not save app override"
+msgstr "Kunne ikke gemme apptilsidesættelse"
+
+msgid "App override saved, but export failed"
+msgstr "Apptilsidesættelse gemt, men eksport mislykkedes"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "Apptilsidesættelse gemt, men indstillingerne kunne ikke genopfriskes"
+
+msgid "Could not load installed app refs"
+msgstr "Kunne ikke indlæse installerede appreferencer"
+
+msgid "Could not add app override"
+msgstr "Kunne ikke tilføje apptilsidesættelse"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Der blev ikke fundet nogen installerede Flatpak-apps med eksporterede kommandoer"
+
+msgid "Select an installed app"
+msgstr "Vælg en installeret app"
+
+msgid "Cancel"
+msgstr "Anuller"
+
+msgid "Selected"
+msgstr "Valgt"
+
+msgid "Choose an app"
+msgstr "Vælg en app"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Angiv denne tilsidesættelse for alle referencer til en installeret app."
+
+msgid "Add app override"
+msgstr "Tilføj apptilsidesættelse"
+
+msgid "Could not save default export setting"
+msgstr "Kunne ikke gemme standardeksportindstilling"
+
+msgid "Default setting saved, but export failed"
+msgstr "Standardindstilling gemt, men eksport mislykkedes"
+
+msgid "Could not reset settings"
+msgstr "Kunne ikke nulstille indstillinger"
+
+msgid "Settings reset, but export failed"
+msgstr "Indstillinger nulstillet, men eksport mislykkedes"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Indstillinger nulstillet, men tilsidesættelser kunne ikke genopfriskes"
+
+msgid "Reset settings?"
+msgstr "Nulstil indstillinger?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Dette gendanner standardeksportpolitikken og rydder apptilsidesættelser. Aliasspecifikke indstillinger og brugerdefinerede aliasser ændres ikke."
+
+msgid "Could not confirm settings reset"
+msgstr "Kunne ikke bekræfte nulstilling af indstillinger"
+
+msgid "Could not load app overrides"
+msgstr "Kunne ikke indlæse apptilsidesættelser"
+
+msgid "About"
+msgstr "Om"

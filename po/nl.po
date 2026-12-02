@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "De GUI vereist dat PyGObject, GTK 4 en libadwaita met introspectiegegevens zijn geïnstalleerd."
+
+msgid "Exported Commands"
+msgstr "Geëxporteerde opdrachten"
+
+msgid "Export"
+msgstr "Exporteren"
+
+msgid "Export all user commands"
+msgstr "Alle gebruikersopdrachten exporteren"
+
+msgid "Main Menu"
+msgstr "Hoofdmenu"
+
+msgid "Search apps and commands"
+msgstr "Apps en opdrachten zoeken"
+
+msgid "All apps"
+msgstr "Alle apps"
+
+msgid "User apps"
+msgstr "Gebruikersapps"
+
+msgid "System apps"
+msgstr "Systeemapps"
+
+msgid "Filter apps"
+msgstr "Apps filteren"
+
+msgid "Apps with commands"
+msgstr "Apps met opdrachten"
+
+msgid "All installed apps"
+msgstr "Alle geïnstalleerde apps"
+
+msgid "No apps found"
+msgstr "Geen apps gevonden"
+
+msgid "Could not save app filter"
+msgstr "Kan appfilter niet opslaan"
+
+msgid "Could not load app filter"
+msgstr "Kan appfilter niet laden"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "Opdrachten tonen voor %(app)s"
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "System"
+msgstr "Systeem"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s-installatie"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Elke geëxporteerde opdracht in deze app in- of uitschakelen"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "Opdrachten exporteren voor %(app)s"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "%(alias)s exporteren uit %(app)s"
+
+msgid "No exported aliases"
+msgstr "Geen geëxporteerde aliassen"
+
+msgid "No aliases found"
+msgstr "Geen aliassen gevonden"
+
+msgid "No user aliases"
+msgstr "Geen gebruikersaliassen"
+
+msgid "No system aliases"
+msgstr "Geen systeemaliassen"
+
+msgid "Could not refresh user settings"
+msgstr "Kan gebruikersinstellingen niet vernieuwen"
+
+msgid "Could not save alias setting"
+msgstr "Kan aliasinstelling niet opslaan"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Aliasinstelling opgeslagen, maar exporteren is mislukt"
+
+msgid "Could not save app command settings"
+msgstr "Kan app-opdrachtinstellingen niet opslaan"
+
+msgid "App command settings saved, but export failed"
+msgstr "App-opdrachtinstellingen opgeslagen, maar exporteren is mislukt"
+
+msgid "Could not open settings"
+msgstr "Kan instellingen niet openen"
+
+msgid "Could not export user commands"
+msgstr "Kan gebruikersopdrachten niet exporteren"
+
+msgid "Add custom command"
+msgstr "Aangepaste opdracht toevoegen"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "Aangepaste opdracht toevoegen voor %(app)s"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Voer een opdracht en de alias in waarnaar deze moet worden geëxporteerd."
+
+msgid "Command"
+msgstr "Opdracht"
+
+msgid "e.g. /app/bin/tool"
+msgstr "bijv. /app/bin/tool"
+
+msgid "External alias"
+msgstr "Externe alias"
+
+msgid "e.g. tool"
+msgstr "bijv. tool"
+
+msgid "Could not add custom command"
+msgstr "Kan aangepaste opdracht niet toevoegen"
+
+msgid "Custom command saved, but export failed"
+msgstr "Aangepaste opdracht opgeslagen, maar exporteren is mislukt"
+
+msgid "Remove custom alias"
+msgstr "Aangepaste alias verwijderen"
+
+msgid "Remove custom alias?"
+msgstr "Aangepaste alias verwijderen?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Hiermee wordt de aangepaste alias %(alias)s permanent verwijderd."
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Kan verwijdering van aangepaste alias niet bevestigen"
+
+msgid "Could not remove custom alias"
+msgstr "Kan aangepaste alias niet verwijderen"
+
+msgid "User commands exported"
+msgstr "Gebruikersopdrachten geëxporteerd"
+
+msgid "Automatic export refresh"
+msgstr "Automatisch vernieuwen van exports"
+
+msgid "Enable automatic export refresh"
+msgstr "Automatisch vernieuwen van exports inschakelen"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Voer de gebruikersdienst uit wanneer Flatpak-apps wijzigen."
+
+msgid "Could not check user service status"
+msgstr "Kan status van gebruikersdienst niet controleren"
+
+msgid "Could not update user service"
+msgstr "Kan gebruikersdienst niet bijwerken"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Default export"
+msgstr "Standaardexport"
+
+msgid "Export new commands by default"
+msgstr "Nieuwe opdrachten standaard exporteren"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Geldt voor gebruikersopdrachten, inclusief opdrachten van systeemapps."
+
+msgid "Reset to factory defaults"
+msgstr "Terugzetten naar fabrieksinstellingen"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Herstel het standaard exportbeleid en wis app-overschrijvingen."
+
+msgid "Reset"
+msgstr "Resetten"
+
+msgid "Enabled app overrides"
+msgstr "Ingeschakelde app-overschrijvingen"
+
+msgid "Disabled app overrides"
+msgstr "Uitgeschakelde app-overschrijvingen"
+
+msgid "Remove app override"
+msgstr "App-overschrijving verwijderen"
+
+msgid "Could not save app override"
+msgstr "Kan app-overschrijving niet opslaan"
+
+msgid "App override saved, but export failed"
+msgstr "App-overschrijving opgeslagen, maar exporteren is mislukt"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "App-overschrijving opgeslagen, maar instellingen konden niet worden vernieuwd"
+
+msgid "Could not load installed app refs"
+msgstr "Kan geïnstalleerde app-referenties niet laden"
+
+msgid "Could not add app override"
+msgstr "Kan app-overschrijving niet toevoegen"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Geen geïnstalleerde Flatpak-apps met geëxporteerde opdrachten gevonden"
+
+msgid "Select an installed app"
+msgstr "Selecteer een geïnstalleerde app"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Selected"
+msgstr "Geselecteerd"
+
+msgid "Choose an app"
+msgstr "Kies een app"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Stel deze overschrijving in voor alle referenties van een geïnstalleerde app."
+
+msgid "Add app override"
+msgstr "App-overschrijving toevoegen"
+
+msgid "Could not save default export setting"
+msgstr "Kan standaard exportinstelling niet opslaan"
+
+msgid "Default setting saved, but export failed"
+msgstr "Standaardinstelling opgeslagen, maar exporteren is mislukt"
+
+msgid "Could not reset settings"
+msgstr "Kan instellingen niet resetten"
+
+msgid "Settings reset, but export failed"
+msgstr "Instellingen gereset, maar exporteren is mislukt"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Instellingen gereset, maar overschrijvingen konden niet worden vernieuwd"
+
+msgid "Reset settings?"
+msgstr "Instellingen resetten?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Hiermee wordt het standaard exportbeleid hersteld en worden app-overschrijvingen gewist. Aliasspecifieke instellingen en aangepaste aliassen blijven ongewijzigd."
+
+msgid "Could not confirm settings reset"
+msgstr "Kan resetten van instellingen niet bevestigen"
+
+msgid "Could not load app overrides"
+msgstr "Kan app-overschrijvingen niet laden"
+
+msgid "About"
+msgstr "Over"

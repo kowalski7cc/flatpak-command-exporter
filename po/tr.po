@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "Grafik arayüz için PyGObject, GTK 4 ve introspection verileriyle birlikte libadwaita kurulu olmalıdır."
+
+msgid "Exported Commands"
+msgstr "Dışa Aktarılan Komutlar"
+
+msgid "Export"
+msgstr "Dışa Aktar"
+
+msgid "Export all user commands"
+msgstr "Tüm kullanıcı komutlarını dışa aktar"
+
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+msgid "Search apps and commands"
+msgstr "Uygulamaları ve komutları ara"
+
+msgid "All apps"
+msgstr "Tüm uygulamalar"
+
+msgid "User apps"
+msgstr "Kullanıcı uygulamaları"
+
+msgid "System apps"
+msgstr "Sistem uygulamaları"
+
+msgid "Filter apps"
+msgstr "Uygulamaları filtrele"
+
+msgid "Apps with commands"
+msgstr "Komut içeren uygulamalar"
+
+msgid "All installed apps"
+msgstr "Kurulu tüm uygulamalar"
+
+msgid "No apps found"
+msgstr "Uygulama bulunamadı"
+
+msgid "Could not save app filter"
+msgstr "Uygulama filtresi kaydedilemedi"
+
+msgid "Could not load app filter"
+msgstr "Uygulama filtresi yüklenemedi"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "%(app)s için komutları göster"
+
+msgid "User"
+msgstr "Kullanıcı"
+
+msgid "System"
+msgstr "Sistem"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s kurulumu"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "Bu uygulamadaki dışa aktarılan her komutu etkinleştirin veya devre dışı bırakın"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "%(app)s için komutları dışa aktar"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "%(app)s uygulamasından %(alias)s komutunu dışa aktar"
+
+msgid "No exported aliases"
+msgstr "Dışa aktarılan takma ad yok"
+
+msgid "No aliases found"
+msgstr "Takma ad bulunamadı"
+
+msgid "No user aliases"
+msgstr "Kullanıcı takma adı yok"
+
+msgid "No system aliases"
+msgstr "Sistem takma adı yok"
+
+msgid "Could not refresh user settings"
+msgstr "Kullanıcı ayarları yenilenemedi"
+
+msgid "Could not save alias setting"
+msgstr "Takma ad ayarı kaydedilemedi"
+
+msgid "Alias setting saved, but export failed"
+msgstr "Takma ad ayarı kaydedildi ancak dışa aktarma başarısız oldu"
+
+msgid "Could not save app command settings"
+msgstr "Uygulama komut ayarları kaydedilemedi"
+
+msgid "App command settings saved, but export failed"
+msgstr "Uygulama komut ayarları kaydedildi ancak dışa aktarma başarısız oldu"
+
+msgid "Could not open settings"
+msgstr "Ayarlar açılamadı"
+
+msgid "Could not export user commands"
+msgstr "Kullanıcı komutları dışa aktarılamadı"
+
+msgid "Add custom command"
+msgstr "Özel komut ekle"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "%(app)s için özel komut ekle"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "Bir komut ve dışa aktarılacağı takma adı girin."
+
+msgid "Command"
+msgstr "Komut"
+
+msgid "e.g. /app/bin/tool"
+msgstr "ör. /app/bin/tool"
+
+msgid "External alias"
+msgstr "Dış takma ad"
+
+msgid "e.g. tool"
+msgstr "ör. tool"
+
+msgid "Could not add custom command"
+msgstr "Özel komut eklenemedi"
+
+msgid "Custom command saved, but export failed"
+msgstr "Özel komut kaydedildi ancak dışa aktarma başarısız oldu"
+
+msgid "Remove custom alias"
+msgstr "Özel takma adı kaldır"
+
+msgid "Remove custom alias?"
+msgstr "Özel takma ad kaldırılsın mı?"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "Bu işlem %(alias)s özel takma adını kalıcı olarak kaldırır."
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Could not confirm custom alias removal"
+msgstr "Özel takma adın kaldırılması onaylanamadı"
+
+msgid "Could not remove custom alias"
+msgstr "Özel takma ad kaldırılamadı"
+
+msgid "User commands exported"
+msgstr "Kullanıcı komutları dışa aktarıldı"
+
+msgid "Automatic export refresh"
+msgstr "Otomatik dışa aktarma yenileme"
+
+msgid "Enable automatic export refresh"
+msgstr "Otomatik dışa aktarma yenilemeyi etkinleştir"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "Flatpak uygulamaları değiştiğinde kullanıcı hizmetini çalıştırın."
+
+msgid "Could not check user service status"
+msgstr "Kullanıcı hizmeti durumu kontrol edilemedi"
+
+msgid "Could not update user service"
+msgstr "Kullanıcı hizmeti güncellenemedi"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Default export"
+msgstr "Varsayılan dışa aktarma"
+
+msgid "Export new commands by default"
+msgstr "Yeni komutları varsayılan olarak dışa aktar"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "Sistem uygulamalarından gelen komutlar dahil kullanıcı komutları için geçerlidir."
+
+msgid "Reset to factory defaults"
+msgstr "Fabrika varsayılanlarına sıfırla"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "Varsayılan dışa aktarma ilkesini geri yükleyin ve uygulama geçersiz kılmalarını temizleyin."
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Enabled app overrides"
+msgstr "Etkin uygulama geçersiz kılmaları"
+
+msgid "Disabled app overrides"
+msgstr "Devre dışı uygulama geçersiz kılmaları"
+
+msgid "Remove app override"
+msgstr "Uygulama geçersiz kılmasını kaldır"
+
+msgid "Could not save app override"
+msgstr "Uygulama geçersiz kılması kaydedilemedi"
+
+msgid "App override saved, but export failed"
+msgstr "Uygulama geçersiz kılması kaydedildi ancak dışa aktarma başarısız oldu"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "Uygulama geçersiz kılması kaydedildi ancak ayarlar yenilenemedi"
+
+msgid "Could not load installed app refs"
+msgstr "Kurulu uygulama referansları yüklenemedi"
+
+msgid "Could not add app override"
+msgstr "Uygulama geçersiz kılması eklenemedi"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "Dışa aktarılan komutlara sahip kurulu Flatpak uygulaması bulunamadı"
+
+msgid "Select an installed app"
+msgstr "Kurulu bir uygulama seçin"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Selected"
+msgstr "Seçildi"
+
+msgid "Choose an app"
+msgstr "Bir uygulama seçin"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "Bu geçersiz kılmayı kurulu bir uygulamanın tüm referansları için ayarlayın."
+
+msgid "Add app override"
+msgstr "Uygulama geçersiz kılması ekle"
+
+msgid "Could not save default export setting"
+msgstr "Varsayılan dışa aktarma ayarı kaydedilemedi"
+
+msgid "Default setting saved, but export failed"
+msgstr "Varsayılan ayar kaydedildi ancak dışa aktarma başarısız oldu"
+
+msgid "Could not reset settings"
+msgstr "Ayarlar sıfırlanamadı"
+
+msgid "Settings reset, but export failed"
+msgstr "Ayarlar sıfırlandı ancak dışa aktarma başarısız oldu"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "Ayarlar sıfırlandı ancak geçersiz kılmalar yenilenemedi"
+
+msgid "Reset settings?"
+msgstr "Ayarlar sıfırlansın mı?"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "Bu işlem varsayılan dışa aktarma ilkesini geri yükler ve uygulama geçersiz kılmalarını temizler. Takma ada özgü ayarlar ve özel takma adlar değiştirilmez."
+
+msgid "Could not confirm settings reset"
+msgstr "Ayarların sıfırlanması onaylanamadı"
+
+msgid "Could not load app overrides"
+msgstr "Uygulama geçersiz kılmaları yüklenemedi"
+
+msgid "About"
+msgstr "Hakkında"

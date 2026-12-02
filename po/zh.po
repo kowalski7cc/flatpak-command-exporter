@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: flatpak-command-exporter\n"
+"PO-Revision-Date: 2026-11-06 17:00+0100\n"
+"Last-Translator: Flatpak Command Exporter contributors\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "The GUI requires PyGObject, GTK 4, and libadwaita with introspection data installed."
+msgstr "图形界面需要安装 PyGObject、GTK 4 以及带有自省（introspection）数据的 libadwaita。"
+
+msgid "Exported Commands"
+msgstr "已导出的命令"
+
+msgid "Export"
+msgstr "导出"
+
+msgid "Export all user commands"
+msgstr "导出所有用户命令"
+
+msgid "Main Menu"
+msgstr "主菜单"
+
+msgid "Search apps and commands"
+msgstr "搜索应用和命令"
+
+msgid "All apps"
+msgstr "所有应用"
+
+msgid "User apps"
+msgstr "用户应用"
+
+msgid "System apps"
+msgstr "系统应用"
+
+msgid "Filter apps"
+msgstr "筛选应用"
+
+msgid "Apps with commands"
+msgstr "包含命令的应用"
+
+msgid "All installed apps"
+msgstr "所有已安装的应用"
+
+msgid "No apps found"
+msgstr "未找到应用"
+
+msgid "Could not save app filter"
+msgstr "无法保存应用筛选器"
+
+msgid "Could not load app filter"
+msgstr "无法加载应用筛选器"
+
+#, python-format
+msgid "Show commands for %(app)s"
+msgstr "显示 %(app)s 的命令"
+
+msgid "User"
+msgstr "用户"
+
+msgid "System"
+msgstr "系统"
+
+#, python-format
+msgid "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s installation"
+msgstr "%(app_id)s - %(branch)s (%(arch)s) - %(scope)s 安装"
+
+msgid "Enable or disable every exported command in this app"
+msgstr "启用或禁用此应用中的每个已导出命令"
+
+#, python-format
+msgid "Export commands for %(app)s"
+msgstr "导出 %(app)s 的命令"
+
+#, python-format
+msgid "Export %(alias)s from %(app)s"
+msgstr "从 %(app)s 导出 %(alias)s"
+
+msgid "No exported aliases"
+msgstr "没有已导出的别名"
+
+msgid "No aliases found"
+msgstr "未找到别名"
+
+msgid "No user aliases"
+msgstr "没有用户别名"
+
+msgid "No system aliases"
+msgstr "没有系统别名"
+
+msgid "Could not refresh user settings"
+msgstr "无法刷新用户设置"
+
+msgid "Could not save alias setting"
+msgstr "无法保存别名设置"
+
+msgid "Alias setting saved, but export failed"
+msgstr "别名设置已保存，但导出失败"
+
+msgid "Could not save app command settings"
+msgstr "无法保存应用命令设置"
+
+msgid "App command settings saved, but export failed"
+msgstr "应用命令设置已保存，但导出失败"
+
+msgid "Could not open settings"
+msgstr "无法打开设置"
+
+msgid "Could not export user commands"
+msgstr "无法导出用户命令"
+
+msgid "Add custom command"
+msgstr "添加自定义命令"
+
+#, python-format
+msgid "Add custom command for %(app)s"
+msgstr "为 %(app)s 添加自定义命令"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Enter a command and the alias to export it as."
+msgstr "输入命令以及要将其导出为的别名。"
+
+msgid "Command"
+msgstr "命令"
+
+msgid "e.g. /app/bin/tool"
+msgstr "例如 /app/bin/tool"
+
+msgid "External alias"
+msgstr "外部别名"
+
+msgid "e.g. tool"
+msgstr "例如 tool"
+
+msgid "Could not add custom command"
+msgstr "无法添加自定义命令"
+
+msgid "Custom command saved, but export failed"
+msgstr "自定义命令已保存，但导出失败"
+
+msgid "Remove custom alias"
+msgstr "移除自定义别名"
+
+msgid "Remove custom alias?"
+msgstr "要移除自定义别名吗？"
+
+#, python-format
+msgid "This permanently removes the custom alias %(alias)s."
+msgstr "这将永久移除自定义别名 %(alias)s。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Could not confirm custom alias removal"
+msgstr "无法确认移除自定义别名"
+
+msgid "Could not remove custom alias"
+msgstr "无法移除自定义别名"
+
+msgid "User commands exported"
+msgstr "已导出用户命令"
+
+msgid "Automatic export refresh"
+msgstr "自动刷新导出"
+
+msgid "Enable automatic export refresh"
+msgstr "启用自动刷新导出"
+
+msgid "Run the user service when Flatpak apps change."
+msgstr "当 Flatpak 应用发生变化时运行用户服务。"
+
+msgid "Could not check user service status"
+msgstr "无法检查用户服务状态"
+
+msgid "Could not update user service"
+msgstr "无法更新用户服务"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Default export"
+msgstr "默认导出"
+
+msgid "Export new commands by default"
+msgstr "默认导出新命令"
+
+msgid "Applies to user commands, including commands from system apps."
+msgstr "适用于用户命令，包括来自系统应用的命令。"
+
+msgid "Reset to factory defaults"
+msgstr "恢复出厂默认设置"
+
+msgid "Restore the default export policy and clear app overrides."
+msgstr "恢复默认导出策略并清除应用覆盖设置。"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Enabled app overrides"
+msgstr "已启用的应用覆盖"
+
+msgid "Disabled app overrides"
+msgstr "已禁用的应用覆盖"
+
+msgid "Remove app override"
+msgstr "移除应用覆盖"
+
+msgid "Could not save app override"
+msgstr "无法保存应用覆盖"
+
+msgid "App override saved, but export failed"
+msgstr "应用覆盖已保存，但导出失败"
+
+msgid "App override saved, but settings could not be refreshed"
+msgstr "应用覆盖已保存，但无法刷新设置"
+
+msgid "Could not load installed app refs"
+msgstr "无法加载已安装的应用引用"
+
+msgid "Could not add app override"
+msgstr "无法添加应用覆盖"
+
+msgid "No installed Flatpak apps with exported commands were found"
+msgstr "未找到包含已导出命令的已安装 Flatpak 应用"
+
+msgid "Select an installed app"
+msgstr "选择已安装的应用"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Selected"
+msgstr "已选择"
+
+msgid "Choose an app"
+msgstr "选择应用"
+
+msgid "Set this override for all refs of an installed app."
+msgstr "为此已安装应用的所有引用设置此覆盖。"
+
+msgid "Add app override"
+msgstr "添加应用覆盖"
+
+msgid "Could not save default export setting"
+msgstr "无法保存默认导出设置"
+
+msgid "Default setting saved, but export failed"
+msgstr "默认设置已保存，但导出失败"
+
+msgid "Could not reset settings"
+msgstr "无法重置设置"
+
+msgid "Settings reset, but export failed"
+msgstr "设置已重置，但导出失败"
+
+msgid "Settings reset, but overrides could not be refreshed"
+msgstr "设置已重置，但无法刷新覆盖"
+
+msgid "Reset settings?"
+msgstr "要重置设置吗？"
+
+msgid "This restores the default export policy and clears app overrides. Alias-specific settings and custom aliases are not changed."
+msgstr "这将恢复默认导出策略并清除应用覆盖。特定别名的设置和自定义别名不会更改。"
+
+msgid "Could not confirm settings reset"
+msgstr "无法确认重置设置"
+
+msgid "Could not load app overrides"
+msgstr "无法加载应用覆盖"
+
+msgid "About"
+msgstr "关于"
