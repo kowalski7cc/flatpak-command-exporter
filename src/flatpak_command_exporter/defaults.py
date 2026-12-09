@@ -1,7 +1,11 @@
 from typing import Final
 
 DEFAULT_EXPORT_COMMANDS: Final[dict[str, dict[str, str]]] = {
-    "org.gimp.GIMP": {"gimp": "gimp"},
+    "org.gimp.GIMP": {
+        "gimp": "gimp",
+        "gimp-console": "gimp-console",
+        "gimptool": "gimptool",
+    },
     "org.keepassxc.KeePassXC": {
         "keepassxc": "keepassxc-wrapper",
         "keepassxc-cli": "keepassxc-cli",
@@ -431,5 +435,8 @@ DEFAULT_EXPORT_COMMANDS: Final[dict[str, dict[str, str]]] = {
     "org.blender.Blender": {"blender": "blender"},
     "org.ghidra_sre.Ghidra": {"ghidra": "ghidra"},
     "org.siril.Siril": {"siril": "siril", "siril-cli": "siril-cli"},
-    "one.flipperzero.qFlipper": {"qFlipper": "qFlipper", "qFlipper-cli": "qFlipper-cli"}
+    "one.flipperzero.qFlipper": {
+        "qFlipper": "qFlipper",
+        "qFlipper-cli": "qFlipper-cli",
+    },
 }
