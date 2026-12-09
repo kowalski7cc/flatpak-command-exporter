@@ -430,5 +430,6 @@ DEFAULT_EXPORT_COMMANDS: Final[dict[str, dict[str, str]]] = {
     },
     "org.blender.Blender": {"blender": "blender"},
     "org.ghidra_sre.Ghidra": {"ghidra": "ghidra"},
-    "org.siril.Siril": {"siril": "siril", "siril-cli": "siril-cli"}
+    "org.siril.Siril": {"siril": "siril", "siril-cli": "siril-cli"},
+    "one.flipperzero.qFlipper": {"qFlipper": "qFlipper", "qFlipper-cli": "qFlipper-cli"}
 }
