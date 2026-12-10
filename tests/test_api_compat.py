@@ -1,4 +1,12 @@
+import sys
 import unittest
+from pathlib import Path
+
+
+SOURCE_DIRECTORY = Path(str(__file__)).resolve().parent.parent / "src"
+source_directory = str(SOURCE_DIRECTORY)
+if source_directory not in sys.path:
+    sys.path.insert(0, source_directory)
 
 from flatpak_command_exporter import CommandGroup, ExportedAlias, FlatpakCommandExporter
 from flatpak_command_exporter import application

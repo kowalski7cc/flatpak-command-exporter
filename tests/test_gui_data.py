@@ -1742,6 +1742,9 @@ class ProjectMetadataTests(unittest.TestCase):
         project_file = Path(__file__).resolve().parents[1] / "pyproject.toml"
 
         self.assertTrue(callable(main))
+        imported_module_file = Path(gui_data.__file__).resolve()
+        source_directory = Path(__file__).resolve().parents[1] / "src"
+        self.assertTrue(imported_module_file.is_relative_to(source_directory))
         self.assertEqual(get_project_details(), get_project_details(project_file))
 
     def test_existing_module_exports_desktop_file_helper(self):

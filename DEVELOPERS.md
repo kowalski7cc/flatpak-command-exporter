@@ -482,7 +482,7 @@ user workflows or development conventions.
 Run the unit tests and whitespace validation from the repository root:
 
 ```console
-python -m unittest discover -s tests -v
+make tests
 git diff --check
 ```
 

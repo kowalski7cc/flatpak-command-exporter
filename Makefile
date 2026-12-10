@@ -64,7 +64,7 @@ translations:
 	done
 
 tests:
-	PYTHONPATH=src python3 -m unittest discover -s tests -v
+	PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
 
 clean:
 	dpkg-buildpackage -T clean
