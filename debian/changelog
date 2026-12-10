@@ -1,3 +1,9 @@
+flatpak-command-exporter (0.19.2-1) unstable; urgency=medium
+
+  * Release 0.19.2.
+
+ -- Kowalski Dragon <kowalski7cc@penguin>  Thu, 10 Dec 2026 15:16:35 +0000
+
 flatpak-command-exporter (0.19.1-1) unstable; urgency=medium
 
   * Release 0.19.1.

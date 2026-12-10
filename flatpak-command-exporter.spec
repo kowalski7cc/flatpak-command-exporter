@@ -161,6 +161,9 @@ fi
 %{_datadir}/icons/hicolor/symbolic/apps/xyz.kowalski7cc.flatpak-command-exporter-symbolic.svg
 
 %changelog
+* Thu Dec 10 2026 Kowalski Dragon <kowalski7cc@users.noreply.github.com> - 0.19.2-1
+- Release 0.19.2.
+
 * Wed Dec 02 2026 Kowalski Dragon <kowalski7cc@users.noreply.github.com> - 0.19.1-1
 - Release 0.19.1.
 
